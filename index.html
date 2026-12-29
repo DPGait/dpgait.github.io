@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="static/css/index.css">
   <script src="static/js/index.js" defer></script>
   <script src="static/js/viewer.js" defer></script>
+  <script src="static/js/method.js" defer></script>
   <script src="static/js/video.js" defer></script>
 </head>
 <body id="top">
@@ -108,10 +109,68 @@
 
     <section id="method" class="section wide" aria-labelledby="method-h">
       <h2 id="method-h" data-reveal><span aria-hidden="true">🧩</span> Method</h2>
-      <div style="display:flex;align-items:center;justify-content:space-evenly">
-        <img src="static/images/introduction.png" alt="Comparison of gait representations" style="width:40%">
-        <img src="static/images/visualize.png" alt="Visualization of dense points" style="width:38%">
-      </div>
+      <div class="method-body" id="motivation" data-reveal><div class="figures">
+    <figure class="comparison">
+    <figcaption>
+      <h3>Which Cues Describe Gait?</h3>
+      <p>Silhouettes show body shape. Keypoints track joint motion. <strong>DPGait combines both cues.</strong></p>
+    </figcaption>
+    <a href="static/images/introduction.png" data-view data-caption="Which Cues Describe Gait?" class="figure-link">
+    <img src="static/images/introduction.webp" width="1050" height="982"
+      loading="lazy" decoding="async" alt="Comparison of silhouettes, sparse poses and DPGait heatmaps with a radar chart of recognition results">
+    <span class="expand"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+  </a>
+  </figure>
+    <div class="gallery">
+      <h3>What Do Sparse Keypoints Miss?</h3>
+      <p>Sparse poses can miss subtle head and foot movements. DPGait adds keypoints there and tracks <strong>32 surface points</strong> to capture body shape.</p>
+      <div class="sequences"><div id="strip" role="group" aria-label="Walking Sequence"><div class="frames" data-sequence="0">
+      <a class="frame" href="static/images/gait/2-1.webp" data-view data-caption="Walking Sequence 1 · Frame 1 of 7"><img src="static/images/gait/2-1.webp" width="201" height="325" alt="Walking Sequence 1 · Frame 1 of 7"></a>
+      <a class="frame" href="static/images/gait/2-2.webp" data-view data-caption="Walking Sequence 1 · Frame 2 of 7"><img src="static/images/gait/2-2.webp" width="196" height="325" alt="Walking Sequence 1 · Frame 2 of 7"></a>
+      <a class="frame" href="static/images/gait/2-3.webp" data-view data-caption="Walking Sequence 1 · Frame 3 of 7"><img src="static/images/gait/2-3.webp" width="200" height="325" alt="Walking Sequence 1 · Frame 3 of 7"></a>
+      <a class="frame" href="static/images/gait/2-4.webp" data-view data-caption="Walking Sequence 1 · Frame 4 of 7"><img src="static/images/gait/2-4.webp" width="195" height="325" alt="Walking Sequence 1 · Frame 4 of 7"></a>
+      <a class="frame" href="static/images/gait/2-5.webp" data-view data-caption="Walking Sequence 1 · Frame 5 of 7"><img src="static/images/gait/2-5.webp" width="189" height="325" alt="Walking Sequence 1 · Frame 5 of 7"></a>
+      <a class="frame" href="static/images/gait/2-6.webp" data-view data-caption="Walking Sequence 1 · Frame 6 of 7"><img src="static/images/gait/2-6.webp" width="182" height="325" alt="Walking Sequence 1 · Frame 6 of 7"></a>
+      <a class="frame" href="static/images/gait/2-7.webp" data-view data-caption="Walking Sequence 1 · Frame 7 of 7"><img src="static/images/gait/2-7.webp" width="176" height="325" alt="Walking Sequence 1 · Frame 7 of 7"></a>
+    </div>
+<div class="frames" data-sequence="1" hidden>
+      <a class="frame" href="static/images/gait/1-1.webp" data-view data-caption="Walking Sequence 2 · Frame 1 of 7"><img data-src="static/images/gait/1-1.webp" width="201" height="365" alt="Walking Sequence 2 · Frame 1 of 7"></a>
+      <a class="frame" href="static/images/gait/1-2.webp" data-view data-caption="Walking Sequence 2 · Frame 2 of 7"><img data-src="static/images/gait/1-2.webp" width="195" height="365" alt="Walking Sequence 2 · Frame 2 of 7"></a>
+      <a class="frame" href="static/images/gait/1-3.webp" data-view data-caption="Walking Sequence 2 · Frame 3 of 7"><img data-src="static/images/gait/1-3.webp" width="196" height="365" alt="Walking Sequence 2 · Frame 3 of 7"></a>
+      <a class="frame" href="static/images/gait/1-4.webp" data-view data-caption="Walking Sequence 2 · Frame 4 of 7"><img data-src="static/images/gait/1-4.webp" width="194" height="365" alt="Walking Sequence 2 · Frame 4 of 7"></a>
+      <a class="frame" href="static/images/gait/1-5.webp" data-view data-caption="Walking Sequence 2 · Frame 5 of 7"><img data-src="static/images/gait/1-5.webp" width="188" height="365" alt="Walking Sequence 2 · Frame 5 of 7"></a>
+      <a class="frame" href="static/images/gait/1-6.webp" data-view data-caption="Walking Sequence 2 · Frame 6 of 7"><img data-src="static/images/gait/1-6.webp" width="181" height="365" alt="Walking Sequence 2 · Frame 6 of 7"></a>
+      <a class="frame" href="static/images/gait/1-7.webp" data-view data-caption="Walking Sequence 2 · Frame 7 of 7"><img data-src="static/images/gait/1-7.webp" width="176" height="365" alt="Walking Sequence 2 · Frame 7 of 7"></a>
+    </div>
+<div class="frames" data-sequence="2" hidden>
+      <a class="frame" href="static/images/gait/3-1.webp" data-view data-caption="Walking Sequence 3 · Frame 1 of 7"><img data-src="static/images/gait/3-1.webp" width="202" height="301" alt="Walking Sequence 3 · Frame 1 of 7"></a>
+      <a class="frame" href="static/images/gait/3-2.webp" data-view data-caption="Walking Sequence 3 · Frame 2 of 7"><img data-src="static/images/gait/3-2.webp" width="201" height="301" alt="Walking Sequence 3 · Frame 2 of 7"></a>
+      <a class="frame" href="static/images/gait/3-3.webp" data-view data-caption="Walking Sequence 3 · Frame 3 of 7"><img data-src="static/images/gait/3-3.webp" width="200" height="301" alt="Walking Sequence 3 · Frame 3 of 7"></a>
+      <a class="frame" href="static/images/gait/3-4.webp" data-view data-caption="Walking Sequence 3 · Frame 4 of 7"><img data-src="static/images/gait/3-4.webp" width="195" height="301" alt="Walking Sequence 3 · Frame 4 of 7"></a>
+      <a class="frame" href="static/images/gait/3-5.webp" data-view data-caption="Walking Sequence 3 · Frame 5 of 7"><img data-src="static/images/gait/3-5.webp" width="191" height="301" alt="Walking Sequence 3 · Frame 5 of 7"></a>
+      <a class="frame" href="static/images/gait/3-6.webp" data-view data-caption="Walking Sequence 3 · Frame 6 of 7"><img data-src="static/images/gait/3-6.webp" width="186" height="301" alt="Walking Sequence 3 · Frame 6 of 7"></a>
+      <a class="frame" href="static/images/gait/3-7.webp" data-view data-caption="Walking Sequence 3 · Frame 7 of 7"><img data-src="static/images/gait/3-7.webp" width="183" height="301" alt="Walking Sequence 3 · Frame 7 of 7"></a>
+    </div>
+<div class="frames" data-sequence="3" hidden>
+      <a class="frame" href="static/images/gait/4-1.webp" data-view data-caption="Walking Sequence 4 · Frame 1 of 7"><img data-src="static/images/gait/4-1.webp" width="202" height="288" alt="Walking Sequence 4 · Frame 1 of 7"></a>
+      <a class="frame" href="static/images/gait/4-2.webp" data-view data-caption="Walking Sequence 4 · Frame 2 of 7"><img data-src="static/images/gait/4-2.webp" width="202" height="288" alt="Walking Sequence 4 · Frame 2 of 7"></a>
+      <a class="frame" href="static/images/gait/4-3.webp" data-view data-caption="Walking Sequence 4 · Frame 3 of 7"><img data-src="static/images/gait/4-3.webp" width="200" height="288" alt="Walking Sequence 4 · Frame 3 of 7"></a>
+      <a class="frame" href="static/images/gait/4-4.webp" data-view data-caption="Walking Sequence 4 · Frame 4 of 7"><img data-src="static/images/gait/4-4.webp" width="194" height="288" alt="Walking Sequence 4 · Frame 4 of 7"></a>
+      <a class="frame" href="static/images/gait/4-5.webp" data-view data-caption="Walking Sequence 4 · Frame 5 of 7"><img data-src="static/images/gait/4-5.webp" width="194" height="288" alt="Walking Sequence 4 · Frame 5 of 7"></a>
+      <a class="frame" href="static/images/gait/4-6.webp" data-view data-caption="Walking Sequence 4 · Frame 6 of 7"><img data-src="static/images/gait/4-6.webp" width="185" height="288" alt="Walking Sequence 4 · Frame 6 of 7"></a>
+      <a class="frame" href="static/images/gait/4-7.webp" data-view data-caption="Walking Sequence 4 · Frame 7 of 7"><img data-src="static/images/gait/4-7.webp" width="182" height="288" alt="Walking Sequence 4 · Frame 7 of 7"></a>
+    </div></div>
+    <div class="subject-picker" role="group" aria-label="Choose a sequence" hidden>
+      <button type="button" class="prev" aria-label="Previous sequence"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button type="button" data-subject="0" aria-pressed="true" aria-label="Show sequence 1"><img src="static/images/gait/2-4.webp" alt="" width="36" height="43"></button>
+      <button type="button" data-subject="1" aria-pressed="false" aria-label="Show sequence 2"><img src="static/images/gait/1-4.webp" alt="" width="36" height="43"></button>
+      <button type="button" data-subject="2" aria-pressed="false" aria-label="Show sequence 3"><img src="static/images/gait/3-4.webp" alt="" width="36" height="43"></button>
+      <button type="button" data-subject="3" aria-pressed="false" aria-label="Show sequence 4"><img src="static/images/gait/4-4.webp" alt="" width="36" height="43"></button>
+      <button type="button" class="next" aria-label="Next sequence"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <p class="caption"><span id="selection" aria-live="polite" aria-atomic="true">Sequence 1 of 4.</span> Lines connect joints. Dots mark surface points.</p></div>
+    </div>
+  </div></div>
     </section>
 
     <section id="results" class="section wide" aria-labelledby="results-h">
