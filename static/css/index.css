@@ -163,6 +163,43 @@ h2 span[aria-hidden] {display:inline-block;font-size:.84em;margin-right:.09em;ve
 .section {margin-top:30px}
 .cinema {position:relative;max-width:760px;margin-inline:auto;container-type:inline-size;overflow:hidden;border-radius:14px;background:#073836}
 .cinema video {width:100%;aspect-ratio:16/9}
+.cover {position:absolute;inset:0;color:white;width:100%;height:100%;display:flex;align-items:center;background:transparent}
+.cover-logo {position:absolute;width:25%;left:10.5%;border-radius:50%;box-shadow:0 8px 32px #063e3a47}
+.cover-copy {display:flex;flex-direction:column;align-items:center;width:58%;margin-left:38%;gap:2.4cqw}
+.cover-copy:first-child {margin-inline:auto;width:88%}
+.cover-title {font-size:7.8cqw;font-weight:730;letter-spacing:-.05em;line-height:1}
+.cover-caption {font-size:max(11px,3.05cqw);line-height:1.29;letter-spacing:-.012em;text-wrap:balance;color:#d9fff5}
+.cover-caption {font-weight:570}
+.cover-caption span {display:block;font-weight:400}
+.duration {position:absolute;bottom:4%;right:2.4%;font-size:clamp(.65rem,2.3cqw,.89rem);line-height:1.1;background:#082a26ad;padding:4px 8px;border-radius:6px}
+.play {background:#fff;color:#09776a;display:grid;place-items:center;border-radius:50%;width:9.2cqw;aspect-ratio:1;box-shadow:0 5px 25px #04292343;transition:transform .28s var(--easing)}
+.play svg {width:44%;height:auto;margin-left:6%}
+.cover:hover .play {transform:scale(1.07)}
+.cover:focus-visible {outline-offset:-6px;outline-color:white}
+.text-link {display:inline-flex;align-items:center;gap:8px;font-size:1rem;margin-top:10px;font-weight:500}
+/* The native poster may disappear as soon as play() starts. */
+.cinema .cover {background:#073836 url("../images/video-poster.svg") center/cover no-repeat}
+.cinema .cover[aria-busy] {cursor:progress}
+.cinema video[controls]+.cover {pointer-events:none}
+.cinema .cover[aria-busy] .play svg {opacity:0}
+.cinema .cover[aria-busy] .play::after {
+  content:"";width:48%;aspect-ratio:1;border-radius:50%;grid-area:1/1;
+  border:clamp(2px,.46cqw,4px) solid #09776a38;border-top-color:currentColor;
+}
+.play svg {grid-area:1/1}
+@media (prefers-reduced-motion:no-preference) {
+  /* Brief starts keep the play icon. Only slower loads show the spinner. */
+  .cinema .cover[aria-busy] .play svg {transition:opacity .09s .18s}
+  .cinema .cover[aria-busy] .play::after {
+    opacity:1;animation:video-wait .8s linear infinite,video-loading .09s .18s backwards;
+  }
+  .cinema video[controls]+.cover > * {
+    opacity:0;transform:translateY(-3px);transition:opacity .165s ease-out,transform .22s ease-out;
+  }
+}
+@keyframes video-loading {from {opacity:0}}
+@keyframes video-wait {to {transform:rotate(1turn)}}
+
 .media-error,.preview-error {margin:15px auto 0;color:var(--soft);font-size:1rem}
 .preview-error {margin:auto;padding:20px;text-align:center}
 .prose {text-align:left;font-size:1.03rem;line-height:1.63;letter-spacing:.002em;text-wrap:pretty}
@@ -281,6 +318,10 @@ dialog::backdrop {background:#072d2db0}
   h2 {font-size:1.35rem;margin-bottom:12px}
   .section>h2::before,.section>h2::after {flex-basis:6vw;margin:0}
   .cinema {border-radius:12px}
+  .cover-logo {width:28%;left:9%}
+  .cover-caption {font-size:max(11px,3.45cqw);line-height:1.24}
+  .play {width:10.5cqw}
+  .duration {padding:3px 5px}
   pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;padding:48px 15px 17px}
   #copy {top:8px;right:10px}
   .viewer-bar {font-size:.95rem;gap:6px;padding:10px}

@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="static/css/index.css">
   <script src="static/js/index.js" defer></script>
   <script src="static/js/viewer.js" defer></script>
+  <script src="static/js/video.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#summary">Skip to research</a>
@@ -79,9 +80,18 @@
     <section id="video" class="section measure" aria-labelledby="video-h">
       <h2 id="video-h" data-reveal><span aria-hidden="true">🎬</span> Video</h2>
       <div class="cinema" data-reveal>
-      <video width="3840" height="2160" preload="none" controls playsinline aria-label="DPGait paper presentation" src="static/videos/DPGait.mp4">
+      <video width="3840" height="2160" preload="none" controls playsinline aria-label="DPGait paper presentation" poster="static/images/video-poster.svg" src="static/videos/DPGait.mp4">
         <a href="static/videos/DPGait.mp4">Open the DPGait presentation</a>
       </video>
+      <button type="button" class="cover" aria-label="Play the DPGait presentation" hidden>
+        <img class="cover-logo" src="static/images/icon.webp" width="384" height="384" alt="">
+        <span class="cover-copy">
+          <span class="cover-title">DPGait</span>
+          <span class="cover-caption">Beyond Sparse Keypoints: <span>Dense Pose Modeling for Robust Gait Recognition</span></span>
+          <span class="play"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="m7 4 13 8-13 8z"/></svg></span>
+        </span>
+        <span class="duration">3:31</span>
+      </button>
     </div>
     <p class="media-error" role="status" hidden>This browser could not play the video. <a href="static/videos/DPGait.mp4">Open the original MP4</a> in a player that supports H.264.</p>
     <noscript><a class="text-link" href="static/videos/DPGait.mp4">Open Original Video ↗</a></noscript>

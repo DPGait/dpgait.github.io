@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".45">
+      <stop stop-color="#208b81"/><stop offset=".5" stop-color="#215678"/><stop offset="1" stop-color="#413e7c"/>
+    </linearGradient>
+    <linearGradient id="jade">
+      <stop stop-color="#60dec5"/><stop offset=".53" stop-color="#72b8ed"/><stop offset="1" stop-color="#c095fe"/>
+    </linearGradient>
+    <pattern id="points" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle r="2" cx="5" cy="5" fill="#b7fbe6" opacity=".17"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#ink)"/>
+  <path d="M0 0h1280v158C1050 57 756 146 530 198S182 255 0 159Z" fill="url(#points)"/>
+  <path d="M0 395C237 524 583 717 1280 377V720H0Z" fill="url(#jade)" opacity=".14"/>
+  <path d="M0 515C400 375 607 896 1280 446V720H0Z" fill="url(#jade)" opacity=".24"/>
+  <path d="M0 638C468 492 818 910 1280 532V720H0Z" fill="url(#jade)" opacity=".35"/>
+  <g fill="none" stroke="#83f3dc" stroke-width="2" opacity=".46">
+    <circle cx="294" cy="360" r="187" stroke-dasharray="1 13" stroke-linecap="round" stroke-width="6"/>
+    <ellipse cx="294" cy="360" rx="279" ry="129" transform="rotate(-32 294 360)"/>
+  </g>
+  <circle cx="491" cy="178" r="12" fill="#b4fcec" stroke="#278e81" stroke-width="6"/>
+</svg>
