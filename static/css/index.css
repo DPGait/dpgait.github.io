@@ -207,6 +207,30 @@ h2 span[aria-hidden] {display:inline-block;font-size:.84em;margin-right:.09em;ve
 #abstract p {text-align:justify;text-justify:inter-word;text-align-last:start;hyphens:none}
 .line-end {display:inline-block;max-width:100%;text-align:left;hyphens:none}
 .method-picker,.table-picker {margin-inline:auto}
+/* Real tables with group headers, selectable data and original marks. */
+.table-picker {display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:0 auto 15px}
+.table-picker button {font-weight:530;padding:7px 18px;font-size:.94rem;line-height:1.45;border-radius:23px;color:#4b5979;background:var(--card);transition:background-color .22s,color .22s}
+.table-picker button:hover {color:var(--iris);background:#e5e7fb}
+.table-picker button[aria-pressed=true] {color:white;background:#5257ab}
+.table-scroll {overflow-x:auto;border:1px solid var(--line);border-radius:14px;scrollbar-width:thin;scrollbar-color:#b9d8d3 transparent}
+table {width:100%;border-spacing:0;font-size:.97rem;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td {padding:.58em .54em;border-bottom:1px solid #e3edeb}
+th {font-weight:580;color:var(--ink)}
+thead th {background:var(--card);color:#3f5277}
+th[scope=colgroup],th[scope=rowgroup] {border-inline:1px solid var(--line)}
+th[scope=rowgroup] {border-left:0;color:var(--soft);font-size:.93em}
+th[scope=row] {text-align:left;padding-left:14px}
+th[scope=row] a {display:inline-block;color:#425a99;text-decoration-thickness:1px}
+.ours th[scope=row] a {color:var(--accent)}
+th[scope=row] a:hover,th[scope=row] a:focus-visible {color:#034a44;text-decoration:underline}
+tbody tr:hover {background:#f5fbf9}
+tbody:last-child tr:last-child>* {border-bottom:0}
+tr.ours>* {color:#005e50;background:var(--highlight)}
+.ours th {font-weight:700}
+table strong {font-weight:730}
+u {text-underline-offset:.18em}
+.table-note {font-size:.94rem;margin-top:9px;text-wrap:balance}
+.result-panel:not([hidden])+.result-panel:not([hidden]) {margin-top:24px}
 .thanks>p {text-align:center;text-wrap:balance}
 .thanks ul {list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,206px),1fr));gap:14px;margin-top:15px}
 .thanks li {
@@ -271,6 +295,13 @@ dialog::backdrop {background:#072d2db0}
 @media (max-width:900px) {
   .summary {padding:15px 23px;font-size:1rem}
   .prose {font-size:1rem}
+  .table-scroll {scrollbar-width:auto}
+  th[scope=row],table[data-method-column="2"] thead tr:first-child th:nth-child(2),
+  table[data-method-column="1"] thead tr:first-child th:first-child {
+    position:sticky;left:0;z-index:1;box-shadow:1px 0 #d6e7e4,4px 0 8px -6px #12464070;
+  }
+  th[scope=row] {background:white;padding-left:8px}
+  .ours th[scope=row] {background:var(--highlight)}
 }
 @media (max-width:864px) {
   :root {--nav-offset:66px}
@@ -317,6 +348,9 @@ dialog::backdrop {background:#072d2db0}
   .section {margin-top:29px}
   h2 {font-size:1.35rem;margin-bottom:12px}
   .section>h2::before,.section>h2::after {flex-basis:6vw;margin:0}
+  .table-picker button {font-size:.88rem;padding:9px 12px}
+  table {font-size:.9rem}
+  .table-scroll {border-radius:10px}
   .cinema {border-radius:12px}
   .cover-logo {width:28%;left:9%}
   .cover-caption {font-size:max(11px,3.45cqw);line-height:1.24}
@@ -331,6 +365,8 @@ dialog::backdrop {background:#072d2db0}
   .resources {max-width:325px}
   .authors {font-size:clamp(.83rem,3.74vw,1.05rem);gap:4px 2.3vw}
   .corresponding {font-size:11px}
+  .table-picker {gap:4px}
+  .table-picker button {font-size:.8rem;padding:10px 9px}
 }
 @media (max-width:365px) {
   .section>h2 {font-size:1.25rem;gap:.22em}
@@ -340,6 +376,8 @@ dialog::backdrop {background:#072d2db0}
   .venue {font-size:.93rem}
   .resources a {padding-inline:3px;font-size:.86rem;gap:4px}
   .viewer-bar .pdf {padding-inline:7px;font-size:.8rem}
+  .table-picker {gap:3px}
+  .table-picker button {font-size:.78rem;padding:9px 4px}
 }
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
@@ -355,6 +393,8 @@ dialog::backdrop {background:#072d2db0}
   .section {margin-top:28px}
   .result-panel[hidden],.method-panel[hidden] {display:block!important}
   .chapters,.method-picker,.motion-toggle,.table-picker,.subject-picker,.back-top,#copy,.cinema {display:none!important}
+  .table-scroll {overflow:visible}
+  table {font-size:9px}
   .result-panel,figure,.summary,pre {break-inside:avoid}
   .wordmark span {color:var(--ink)}
 }

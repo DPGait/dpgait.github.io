@@ -116,7 +116,87 @@
 
     <section id="results" class="section wide" aria-labelledby="results-h">
       <h2 id="results-h" data-reveal><span aria-hidden="true">📊</span> Performance Comparison</h2>
-      <img src="static/images/result.png" alt="Performance comparison across gait recognition datasets">
+      <div data-reveal>
+  <div class="table-picker enhanced" role="group" aria-label="Choose a performance table" hidden>
+    <button type="button" aria-controls="table-3" aria-pressed="false">CASIA-B &amp; CCPG</button>
+    <button type="button" aria-controls="table-4" aria-pressed="true">SUSTech1K</button>
+    <button type="button" aria-controls="table-5" aria-pressed="false">Cross-Domain</button>
+  </div>
+  <div class="result-panel" id="table-3">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="CASIA-B and CCPG results">
+      <table data-method-column="2" aria-label="Table 3. CASIA-B and CCPG" aria-describedby="table-3-note">
+        <colgroup span="3"></colgroup><colgroup span="4"></colgroup><colgroup span="5"></colgroup>
+        <thead>
+          <tr><th scope="col" rowspan="2">Input</th><th scope="col" rowspan="2">Method</th><th scope="col" rowspan="2">Source</th><th scope="colgroup" colspan="4">CASIA-B (R-1)</th><th scope="colgroup" colspan="5">CCPG (R-1)</th></tr>
+          <tr><th scope="col">NM</th><th scope="col">BG</th><th scope="col">CL</th><th scope="col">Mean</th><th scope="col">CL</th><th scope="col">UP</th><th scope="col">DN</th><th scope="col">BG</th><th scope="col">Mean</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="3">Silhouette</th><th scope="row"><a href="https://arxiv.org/abs/1811.06186" target="_blank" rel="noopener" title="Open the GaitSet paper in a new tab">GaitSet</a></th><td>AAAI2019</td><td>95.8</td><td>90.0</td><td>75.4</td><td>86.8</td><td>77.5</td><td>85.0</td><td>82.9</td><td>87.5</td><td>83.2</td></tr>
+          <tr><th scope="row"><a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Fan_GaitPart_Temporal_Part-Based_Model_for_Gait_Recognition_CVPR_2020_paper.pdf" target="_blank" rel="noopener" title="Open the GaitPart paper in a new tab">GaitPart</a></th><td>CVPR2020</td><td>96.1</td><td>90.7</td><td><u>78.7</u></td><td>88.5</td><td>79.2</td><td>85.3</td><td>86.5</td><td>88.0</td><td>84.8</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2211.06597" target="_blank" rel="noopener" title="Open the GaitBase paper in a new tab">GaitBase</a></th><td>CVPR2023</td><td><u>97.6</u></td><td><u>94.0</u></td><td>77.4</td><td><u>89.7</u></td><td><u>88.5</u></td><td><u>92.7</u></td><td><u>93.4</u></td><td><u>93.2</u></td><td><u>92.0</u></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="6">Pose</th><th scope="row"><a href="https://arxiv.org/abs/2101.11228" target="_blank" rel="noopener" title="Open the GaitGraph paper in a new tab">GaitGraph</a></th><td>ICIP2021</td><td>88.2</td><td>79.9</td><td>68.9</td><td>79.0</td><td>28.9</td><td>34.0</td><td>39.7</td><td>28.9</td><td>32.9</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2204.07855" target="_blank" rel="noopener" title="Open the GaitGraph2 paper in a new tab">GaitGraph2</a></th><td>CVPRW2022</td><td>85.2</td><td>73.7</td><td>64.4</td><td>74.4</td><td>21.1</td><td>25.6</td><td>29.1</td><td>25.2</td><td>25.3</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2204.03873" target="_blank" rel="noopener" title="Open the GaitTR paper in a new tab">GaitTR</a></th><td>ES2023</td><td>95.3</td><td>88.2</td><td><strong>86.6</strong></td><td><strong>90.0</strong></td><td>43.4</td><td>53.0</td><td>42.8</td><td>19.8</td><td>39.8</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2303.05234" target="_blank" rel="noopener" title="Open the GPGait paper in a new tab">GPGait</a></th><td>ICCV2023</td><td>94.3</td><td>82.7</td><td>70.5</td><td>82.5</td><td>64.1</td><td>72.9</td><td>78.4</td><td>74.3</td><td>72.4</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2311.13444" target="_blank" rel="noopener" title="Open the SkeletonGait paper in a new tab">SkeletonGait</a></th><td>AAAI2024</td><td>92.2</td><td>79.5</td><td>66.8</td><td>79.5</td><td>76.2</td><td>85.6</td><td>85.0</td><td>89.3</td><td>84.0</td></tr>
+          <tr class="ours"><th scope="row"><a href="https://dl.acm.org/doi/10.1145/3746027.3755685" target="_blank" rel="noopener" title="Open the DPGait paper in a new tab">DPGait (Ours)</a></th><td>-</td><td><strong>97.2</strong></td><td><strong>90.3</strong></td><td>78.2</td><td>88.2</td><td><strong>88.6</strong></td><td><strong>94.0</strong></td><td><strong>93.9</strong></td><td><strong>94.3</strong></td><td><strong>92.7</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note" id="table-3-note">Table 3. Rank-1 accuracy (%) on CASIA-B and CCPG. <u>Underlined</u> for best silhouette, <strong>bold</strong> for best pose.</p>
+  </div>
+
+  <div class="result-panel" id="table-4">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="SUSTech1K results">
+      <table data-method-column="2" aria-label="Table 4. SUSTech1K" aria-describedby="table-4-note">
+        <colgroup span="3"></colgroup><colgroup span="8"></colgroup><colgroup span="2"></colgroup>
+        <thead>
+          <tr><th scope="col" rowspan="2">Input</th><th scope="col" rowspan="2">Method</th><th scope="col" rowspan="2">Source</th><th scope="colgroup" colspan="8">Probe Sequence (R-1)</th><th scope="colgroup" colspan="2">Overall</th></tr>
+          <tr><th scope="col">NM</th><th scope="col">BG</th><th scope="col">CL</th><th scope="col">CA</th><th scope="col">UM</th><th scope="col">UN</th><th scope="col">OC</th><th scope="col">NG</th><th scope="col">R-1</th><th scope="col">R-5</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="4">Silhouette</th><th scope="row"><a href="https://arxiv.org/abs/1811.06186" target="_blank" rel="noopener" title="Open the GaitSet paper in a new tab">GaitSet</a></th><td>AAAI2019</td><td>69.1</td><td>68.2</td><td>37.4</td><td>65.0</td><td>63.1</td><td>61.0</td><td>67.2</td><td>23.0</td><td>65.0</td><td>84.8</td></tr>
+          <tr><th scope="row"><a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Fan_GaitPart_Temporal_Part-Based_Model_for_Gait_Recognition_CVPR_2020_paper.pdf" target="_blank" rel="noopener" title="Open the GaitPart paper in a new tab">GaitPart</a></th><td>CVPR2020</td><td>62.2</td><td>62.8</td><td>33.1</td><td>59.5</td><td>57.2</td><td>54.8</td><td>57.2</td><td>21.7</td><td>59.2</td><td>80.8</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2011.01461" target="_blank" rel="noopener" title="Open the GaitGL paper in a new tab">GaitGL</a></th><td>ICCV2021</td><td>67.1</td><td>66.2</td><td>35.9</td><td>63.3</td><td>61.6</td><td>58.1</td><td>66.6</td><td>17.9</td><td>63.1</td><td>82.8</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2211.06597" target="_blank" rel="noopener" title="Open the GaitBase paper in a new tab">GaitBase</a></th><td>CVPR2023</td><td><u>81.5</u></td><td><u>77.5</u></td><td><u>49.6</u></td><td><u>75.8</u></td><td><u>75.5</u></td><td><u>76.7</u></td><td><u>81.4</u></td><td><u>25.9</u></td><td><u>76.1</u></td><td><u>89.4</u></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="6">Pose</th><th scope="row"><a href="https://arxiv.org/abs/2101.11228" target="_blank" rel="noopener" title="Open the GaitGraph paper in a new tab">GaitGraph</a></th><td>ICIP2021</td><td>20.9</td><td>22.2</td><td>8.6</td><td>21.2</td><td>15.2</td><td>21.0</td><td>35.5</td><td>17.6</td><td>21.2</td><td>45.5</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2204.07855" target="_blank" rel="noopener" title="Open the GaitGraph2 paper in a new tab">GaitGraph2</a></th><td>CVPRW2022</td><td>26.0</td><td>26.4</td><td>11.8</td><td>24.6</td><td>19.4</td><td>23.1</td><td>32.9</td><td>19.3</td><td>24.8</td><td>49.3</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2204.03873" target="_blank" rel="noopener" title="Open the GaitTR paper in a new tab">GaitTR</a></th><td>ES2023</td><td>39.1</td><td>36.3</td><td>28.5</td><td>35.0</td><td>26.5</td><td>38.5</td><td>50.2</td><td>25.9</td><td>35.8</td><td>61.5</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2303.05234" target="_blank" rel="noopener" title="Open the GPGait paper in a new tab">GPGait</a></th><td>ICCV2023</td><td>51.8</td><td>50.0</td><td>38.6</td><td>47.8</td><td>42.3</td><td>50.3</td><td>64.0</td><td>30.2</td><td>49.2</td><td>72.4</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2311.13444" target="_blank" rel="noopener" title="Open the SkeletonGait paper in a new tab">SkeletonGait</a></th><td>AAAI2024</td><td>74.5</td><td>70.0</td><td>45.0</td><td>67.6</td><td>65.0</td><td>72.7</td><td>83.3</td><td>52.3</td><td>69.2</td><td>87.4</td></tr>
+          <tr class="ours"><th scope="row"><a href="https://dl.acm.org/doi/10.1145/3746027.3755685" target="_blank" rel="noopener" title="Open the DPGait paper in a new tab">DPGait (Ours)</a></th><td>-</td><td><strong>90.3</strong></td><td><strong>85.7</strong></td><td><strong>64.3</strong></td><td><strong>85.3</strong></td><td><strong>83.7</strong></td><td><strong>88.8</strong></td><td><strong>93.8</strong></td><td><strong>63.1</strong></td><td><strong>85.8</strong></td><td><strong>95.3</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note" id="table-4-note">Table 4. Rank-1 and Rank-5 accuracy (%) on SUSTech1K. <u>Underlined</u> for best silhouette, <strong>bold</strong> for best pose.</p>
+  </div>
+
+  <div class="result-panel" id="table-5">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Cross-Domain Evaluation results">
+      <table data-method-column="1" aria-label="Table 5. Cross-Domain Evaluation" aria-describedby="table-5-note">
+        <colgroup span="1"></colgroup><colgroup span="5"></colgroup><colgroup span="5"></colgroup><colgroup span="4"></colgroup>
+        <thead>
+          <tr><th scope="col" rowspan="3">Model</th><th scope="colgroup" colspan="5">Train on CCPG</th><th scope="colgroup" colspan="5">Train on SUSTech1K</th><th scope="colgroup" colspan="4">Train on CASIA-B</th></tr>
+          <tr><th scope="col" colspan="3">CASIA-B</th><th scope="col" colspan="2">SUSTech1K</th><th scope="col" colspan="3">CASIA-B</th><th scope="col" colspan="2">CCPG</th><th scope="col" colspan="2">CCPG</th><th scope="col" colspan="2">SUSTech1K</th></tr>
+          <tr><th scope="col">NM</th><th scope="col">BG</th><th scope="col">CL</th><th scope="col">OC</th><th scope="col">Overall</th><th scope="col">NM</th><th scope="col">BG</th><th scope="col">CL</th><th scope="col">CL</th><th scope="col">BG</th><th scope="col">CL</th><th scope="col">BG</th><th scope="col">OC</th><th scope="col">Overall</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2101.11228" target="_blank" rel="noopener" title="Open the GaitGraph paper in a new tab">GaitGraph</a></th><td>5.5</td><td>4.8</td><td>4.2</td><td>1.5</td><td>1.6</td><td>5.2</td><td>4.5</td><td>3.8</td><td>1.2</td><td>3.0</td><td>2.3</td><td>2.9</td><td>2.0</td><td>1.9</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2204.07855" target="_blank" rel="noopener" title="Open the GaitGraph2 paper in a new tab">GaitGraph2</a></th><td>7.9</td><td>6.6</td><td>5.7</td><td>1.3</td><td>1.2</td><td>10.6</td><td>9.0</td><td>6.4</td><td>2.6</td><td>5.2</td><td>1.8</td><td>1.2</td><td>1.2</td><td>1.5</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2204.03873" target="_blank" rel="noopener" title="Open the GaitTR paper in a new tab">GaitTR</a></th><td>5.2</td><td>4.8</td><td>4.3</td><td>1.3</td><td>1.1</td><td>6.7</td><td>6.5</td><td>5.9</td><td>1.7</td><td>2.2</td><td>2.6</td><td>1.9</td><td>1.3</td><td>1.5</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2303.05234" target="_blank" rel="noopener" title="Open the GPGait paper in a new tab">GPGait</a></th><td>41.7</td><td>33.4</td><td>21.7</td><td>7.7</td><td>4.4</td><td>57.4</td><td>44.8</td><td>23.9</td><td><strong>9.8</strong></td><td>21.4</td><td><strong>12.6</strong></td><td>20.1</td><td>9.5</td><td>5.3</td></tr>
+          <tr><th scope="row"><a href="https://arxiv.org/abs/2311.13444" target="_blank" rel="noopener" title="Open the SkeletonGait paper in a new tab">SkeletonGait</a></th><td>46.0</td><td>36.7</td><td>31.3</td><td>14.5</td><td>8.9</td><td>58.7</td><td>45.1</td><td>26.8</td><td>6.4</td><td>21.0</td><td>8.9</td><td>16.8</td><td>21.2</td><td>12.1</td></tr>
+          <tr class="ours"><th scope="row"><a href="https://dl.acm.org/doi/10.1145/3746027.3755685" target="_blank" rel="noopener" title="Open the DPGait paper in a new tab">DPGait (Ours)</a></th><td><strong>56.1</strong></td><td><strong>46.9</strong></td><td><strong>33.8</strong></td><td><strong>18.9</strong></td><td><strong>14.3</strong></td><td><strong>71.5</strong></td><td><strong>59.6</strong></td><td><strong>28.3</strong></td><td>7.9</td><td><strong>28.7</strong></td><td>10.7</td><td><strong>21.7</strong></td><td><strong>29.1</strong></td><td><strong>20.7</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note" id="table-5-note">Table 5. Cross-Domain Rank-1 accuracy (%). <strong>Bold</strong> marks the best score in each column.</p>
+  </div>
+</div>
     </section>
 
     <section id="acknowledgement" class="section measure" aria-labelledby="acknowledgement-h">

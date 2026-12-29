@@ -53,6 +53,31 @@ const ResearchPage = (() => {
     phone.addEventListener('change',wrapAbstract);
   }
 
+  function initTables() {
+    const tabs = all('.table-picker button');
+    const panels = all('.result-panel');
+    if (!panels.length) return;
+    const primary = tabs.find(tab=>tab.getAttribute('aria-pressed') === 'true').getAttribute('aria-controls');
+    function showTable(id, animate = true) {
+      if (!panels.some(panel => panel.id === id)) return;
+      tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.getAttribute('aria-controls') === id)));
+      panels.forEach(panel => { panel.hidden = panel.id !== id; });
+      if (animate) reveal(document.getElementById(id), 6, 330);
+    }
+    const hashTable = () => panels.find(panel => '#' + panel.id === location.hash);
+    showTable(hashTable()?.id || primary,false);
+    $('.table-picker').hidden = tabs.length < 2;
+    tabs.forEach(tab => {
+      tab.onclick = () => showTable(tab.getAttribute('aria-controls'));
+    });
+    const showMainScore = () => showTable(primary,false);
+    all('a[href="#results"]').forEach(link=>link.addEventListener('click',showMainScore));
+    addEventListener('hashchange', () => {
+      if (hashTable()) showTable(hashTable().id,false);
+      if (location.hash === '#results') showMainScore();
+    });
+  }
+
   function initCopy() {
     const copy = $('#copy');
     const citation = $('#citation');
@@ -174,6 +199,7 @@ const ResearchPage = (() => {
   }
 
   initHyphenation();
+  initTables();
   initCopy();
   initNavigation();
   initReveals();

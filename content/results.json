@@ -1,0 +1,124 @@
+{
+  "defaultTable": "table-4",
+  "methods": {
+    "GaitSet": { "url": "https://arxiv.org/abs/1811.06186", "source": "AAAI2019" },
+    "GaitPart": { "url": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Fan_GaitPart_Temporal_Part-Based_Model_for_Gait_Recognition_CVPR_2020_paper.pdf", "source": "CVPR2020" },
+    "GaitGL": { "url": "https://arxiv.org/abs/2011.01461", "source": "ICCV2021" },
+    "GaitBase": { "url": "https://arxiv.org/abs/2211.06597", "source": "CVPR2023" },
+    "GaitGraph": { "url": "https://arxiv.org/abs/2101.11228", "source": "ICIP2021" },
+    "GaitGraph2": { "url": "https://arxiv.org/abs/2204.07855", "source": "CVPRW2022" },
+    "GaitTR": { "url": "https://arxiv.org/abs/2204.03873", "source": "ES2023" },
+    "GPGait": { "url": "https://arxiv.org/abs/2303.05234", "source": "ICCV2023" },
+    "SkeletonGait": { "url": "https://arxiv.org/abs/2311.13444", "source": "AAAI2024" },
+    "DPGait": { "url": "https://dl.acm.org/doi/10.1145/3746027.3755685", "label": "DPGait (Ours)", "ours": true, "source": "-" }
+  },
+  "tables": [
+    {
+      "id": "table-3",
+      "tab": "CASIA-B & CCPG",
+      "title": "CASIA-B and CCPG",
+      "number": 3,
+      "groupLabel": "Input",
+      "sourceLabel": "Source",
+      "columns": [
+        { "label": "CASIA-B (R-1)", "columns": ["NM", "BG", "CL", "Mean"] },
+        { "label": "CCPG (R-1)", "columns": ["CL", "UP", "DN", "BG", "Mean"] }
+      ],
+      "groups": [
+        {
+          "label": "Silhouette",
+          "rows": [
+            { "method": "GaitSet", "values": ["95.8", "90.0", "75.4", "86.8", "77.5", "85.0", "82.9", "87.5", "83.2"] },
+            { "method": "GaitPart", "values": ["96.1", "90.7", {"underline":"78.7"}, "88.5", "79.2", "85.3", "86.5", "88.0", "84.8"] },
+            { "method": "GaitBase", "values": [{"underline":"97.6"}, {"underline":"94.0"}, "77.4", {"underline":"89.7"}, {"underline":"88.5"}, {"underline":"92.7"}, {"underline":"93.4"}, {"underline":"93.2"}, {"underline":"92.0"}] }
+          ]
+        },
+        {
+          "label": "Pose",
+          "rows": [
+            { "method": "GaitGraph", "values": ["88.2", "79.9", "68.9", "79.0", "28.9", "34.0", "39.7", "28.9", "32.9"] },
+            { "method": "GaitGraph2", "values": ["85.2", "73.7", "64.4", "74.4", "21.1", "25.6", "29.1", "25.2", "25.3"] },
+            { "method": "GaitTR", "values": ["95.3", "88.2", {"bold":"86.6"}, {"bold":"90.0"}, "43.4", "53.0", "42.8", "19.8", "39.8"] },
+            { "method": "GPGait", "values": ["94.3", "82.7", "70.5", "82.5", "64.1", "72.9", "78.4", "74.3", "72.4"] },
+            { "method": "SkeletonGait", "values": ["92.2", "79.5", "66.8", "79.5", "76.2", "85.6", "85.0", "89.3", "84.0"] },
+            { "method": "DPGait", "values": [{"bold":"97.2"}, {"bold":"90.3"}, "78.2", "88.2", {"bold":"88.6"}, {"bold":"94.0"}, {"bold":"93.9"}, {"bold":"94.3"}, {"bold":"92.7"}] }
+          ]
+        }
+      ],
+      "note": ["Rank-1 accuracy (%) on CASIA-B and CCPG. ", {"underline":"Underlined"}, " for best silhouette, ", {"bold":"bold"}, " for best pose."]
+    },
+    {
+      "id": "table-4",
+      "tab": "SUSTech1K",
+      "number": 4,
+      "groupLabel": "Input",
+      "sourceLabel": "Source",
+      "columns": [
+        { "label": "Probe Sequence (R-1)", "columns": ["NM", "BG", "CL", "CA", "UM", "UN", "OC", "NG"] },
+        { "label": "Overall", "columns": ["R-1", "R-5"] }
+      ],
+      "groups": [
+        {
+          "label": "Silhouette",
+          "rows": [
+            { "method": "GaitSet", "values": ["69.1", "68.2", "37.4", "65.0", "63.1", "61.0", "67.2", "23.0", "65.0", "84.8"] },
+            { "method": "GaitPart", "values": ["62.2", "62.8", "33.1", "59.5", "57.2", "54.8", "57.2", "21.7", "59.2", "80.8"] },
+            { "method": "GaitGL", "values": ["67.1", "66.2", "35.9", "63.3", "61.6", "58.1", "66.6", "17.9", "63.1", "82.8"] },
+            { "method": "GaitBase", "values": [{"underline":"81.5"}, {"underline":"77.5"}, {"underline":"49.6"}, {"underline":"75.8"}, {"underline":"75.5"}, {"underline":"76.7"}, {"underline":"81.4"}, {"underline":"25.9"}, {"underline":"76.1"}, {"underline":"89.4"}] }
+          ]
+        },
+        {
+          "label": "Pose",
+          "rows": [
+            { "method": "GaitGraph", "values": ["20.9", "22.2", "8.6", "21.2", "15.2", "21.0", "35.5", "17.6", "21.2", "45.5"] },
+            { "method": "GaitGraph2", "values": ["26.0", "26.4", "11.8", "24.6", "19.4", "23.1", "32.9", "19.3", "24.8", "49.3"] },
+            { "method": "GaitTR", "values": ["39.1", "36.3", "28.5", "35.0", "26.5", "38.5", "50.2", "25.9", "35.8", "61.5"] },
+            { "method": "GPGait", "values": ["51.8", "50.0", "38.6", "47.8", "42.3", "50.3", "64.0", "30.2", "49.2", "72.4"] },
+            { "method": "SkeletonGait", "values": ["74.5", "70.0", "45.0", "67.6", "65.0", "72.7", "83.3", "52.3", "69.2", "87.4"] },
+            { "method": "DPGait", "values": [{"bold":"90.3"}, {"bold":"85.7"}, {"bold":"64.3"}, {"bold":"85.3"}, {"bold":"83.7"}, {"bold":"88.8"}, {"bold":"93.8"}, {"bold":"63.1"}, {"bold":"85.8"}, {"bold":"95.3"}] }
+          ]
+        }
+      ],
+      "note": ["Rank-1 and Rank-5 accuracy (%) on SUSTech1K. ", {"underline":"Underlined"}, " for best silhouette, ", {"bold":"bold"}, " for best pose."]
+    },
+    {
+      "id": "table-5",
+      "tab": "Cross-Domain",
+      "title": "Cross-Domain Evaluation",
+      "number": 5,
+      "methodLabel": "Model",
+      "columns": [
+        {
+          "label": "Train on CCPG",
+          "columns": [
+            { "label": "CASIA-B", "columns": ["NM", "BG", "CL"] },
+            { "label": "SUSTech1K", "columns": ["OC", "Overall"] }
+          ]
+        },
+        {
+          "label": "Train on SUSTech1K",
+          "columns": [
+            { "label": "CASIA-B", "columns": ["NM", "BG", "CL"] },
+            { "label": "CCPG", "columns": ["CL", "BG"] }
+          ]
+        },
+        {
+          "label": "Train on CASIA-B",
+          "columns": [
+            { "label": "CCPG", "columns": ["CL", "BG"] },
+            { "label": "SUSTech1K", "columns": ["OC", "Overall"] }
+          ]
+        }
+      ],
+      "rows": [
+        { "method": "GaitGraph", "values": ["5.5", "4.8", "4.2", "1.5", "1.6", "5.2", "4.5", "3.8", "1.2", "3.0", "2.3", "2.9", "2.0", "1.9"] },
+        { "method": "GaitGraph2", "values": ["7.9", "6.6", "5.7", "1.3", "1.2", "10.6", "9.0", "6.4", "2.6", "5.2", "1.8", "1.2", "1.2", "1.5"] },
+        { "method": "GaitTR", "values": ["5.2", "4.8", "4.3", "1.3", "1.1", "6.7", "6.5", "5.9", "1.7", "2.2", "2.6", "1.9", "1.3", "1.5"] },
+        { "method": "GPGait", "values": ["41.7", "33.4", "21.7", "7.7", "4.4", "57.4", "44.8", "23.9", {"bold":"9.8"}, "21.4", {"bold":"12.6"}, "20.1", "9.5", "5.3"] },
+        { "method": "SkeletonGait", "values": ["46.0", "36.7", "31.3", "14.5", "8.9", "58.7", "45.1", "26.8", "6.4", "21.0", "8.9", "16.8", "21.2", "12.1"] },
+        { "method": "DPGait", "values": [{"bold":"56.1"}, {"bold":"46.9"}, {"bold":"33.8"}, {"bold":"18.9"}, {"bold":"14.3"}, {"bold":"71.5"}, {"bold":"59.6"}, {"bold":"28.3"}, "7.9", {"bold":"28.7"}, "10.7", {"bold":"21.7"}, {"bold":"29.1"}, {"bold":"20.7"}] }
+      ],
+      "note": ["Cross-Domain Rank-1 accuracy (%). ", {"bold":"Bold"}, " marks the best score in each column."]
+    }
+  ]
+}
