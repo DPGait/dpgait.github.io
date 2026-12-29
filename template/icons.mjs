@@ -1,4 +1,6 @@
 const glyphs = {
+  focus:'<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6M11 8v6"/>',
+  chart:'<path d="M4 4v16h16M9 16v-3m5 3V9m5 7V5"/>',
   pose:'<circle cx="12" cy="5" r="2.4"/><path d="M3 8c5 3 13 3 18 0M12 10v4m-5 7 5-7 5 7"/>',
   steps:'<path d="M4 14c-2-3-2-8 1-9 3-1 5 4 4 8l-5 1ZM5 17l4-1 .4 1.8a2 2 0 0 1-4 1ZM20 10c2-3 2-8-1-9-3-1-5 4-4 8l5 1Zm-1 3-4-1-.4 1.8a2 2 0 0 0 4 1Z" transform="translate(0 1)"/>',
   speed:'<path d="M14 3 6 13h6l-1 8 10-12h-7l1-6ZM3 8h3M2 17h5"/>',

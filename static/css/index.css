@@ -229,8 +229,22 @@ h2 span[aria-hidden] {display:inline-block;font-size:.84em;margin-right:.09em;ve
 .media-error,.preview-error {margin:15px auto 0;color:var(--soft);font-size:1rem}
 .preview-error {margin:auto;padding:20px;text-align:center}
 .prose {text-align:left;font-size:1.03rem;line-height:1.63;letter-spacing:.002em;text-wrap:pretty}
-.prose p+p {margin-top:.75em}
+#abstract .prose > * + * {margin-top:.8em}
 #abstract p {text-align:justify;text-justify:inter-word;text-align-last:start;hyphens:none}
+.abstract-part {display:flow-root;--note-ink:var(--accent);--note-bg:#d9f6ee}
+.abstract-part:nth-child(3n+1) {--note-ink:#ac4135;--note-bg:#ffe8e2}
+.abstract-part:nth-child(3n+2) {--note-ink:#5049a6;--note-bg:#eae9ff}
+.abstract-part h3 {
+  float:inline-start;display:flex;align-items:center;gap:.36em;width:fit-content;
+  margin:.08em .72em 0 0;padding:.2em .65em;border-radius:.5em;
+  color:var(--note-ink);background:var(--note-bg);font-size:.86em;font-weight:640;line-height:1.32;
+}
+.abstract-part strong {color:var(--note-ink);font-weight:600}
+.abstract-part mark {
+  color:var(--note-ink);font-weight:680;border-radius:.18em;
+  background:linear-gradient(transparent 48%,var(--note-bg) 48% 95%,transparent 95%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
 .line-end {display:inline-block;max-width:100%;text-align:left;hyphens:none}
 .method-picker,.table-picker {margin-inline:auto}
 .method-picker {display:grid;grid-template-columns:repeat(2,1fr);width:fit-content;max-width:100%;padding:4px;border-radius:30px;background:linear-gradient(100deg,#e5f6f0,#eeecfc);margin-bottom:15px;gap:3px}
@@ -458,6 +472,7 @@ dialog::backdrop {background:#072d2db0}
   .pipeline figcaption {font-size:1rem}
   .prose {font-size:1rem;line-height:1.6}
   #abstract p {-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+  .abstract-part h3 {float:none;margin:0 0 .4em}
   .section {margin-top:29px}
   h2 {font-size:1.35rem;margin-bottom:12px}
   .section>h2::before,.section>h2::after {flex-basis:6vw;margin:0}
@@ -505,6 +520,7 @@ dialog::backdrop {background:#072d2db0}
 @media (forced-colors:active) {
   .wordmark span {color:CanvasText}
   .sprig {visibility:hidden}
+  .abstract-part mark {text-decoration:underline}
   [aria-pressed=true] {outline:2px solid Highlight}
 }
 @media print {

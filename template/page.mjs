@@ -28,17 +28,44 @@ function video(p) {
     <noscript><a class="text-link" href="${source}">Open Original Video ↗</a></noscript>`;
 }
 
-// Keep the final phrase together without changing the paper text or copied spaces.
-function paragraph(value) {
-  const copy = text(value,'abstract paragraph');
-  return copy.replace(/(\S+\s+\S+\s+\S+)\s*$/, phrase =>
+// Match the original text first. Only the renderer may insert markup.
+function paragraph(value, note = {}) {
+  text(value,'abstract paragraph');
+  const {terms = [], highlight} = note;
+  expect(Array.isArray(terms),'abstractNotes.terms must be an array');
+  function match(phrase, tag) {
+    text(phrase,'abstract phrase');
+    const start = value.indexOf(phrase);
+    expect(start >= 0,'Abstract phrase not found: ' + phrase);
+    return {start, end:start + phrase.length, tag};
+  }
+  const ranges = terms.map(t => match(t,'strong'));
+  if (highlight != null) ranges.push(match(highlight,'mark'));
+  let copy = '', cursor = 0;
+  for (const {start,end,tag} of ranges.sort((a,b) => a.start - b.start)) {
+    expect(start >= cursor,'Abstract phrases must not overlap');
+    copy += escape(value.slice(cursor,start)) + `<${tag}>${escape(value.slice(start,end))}</${tag}>`;
+    cursor = end;
+  }
+  // Keep the last few words together without changing copied spaces.
+  return copy + escape(value.slice(cursor)).replace(/(\S+\s+\S+\s+\S+)\s*$/, phrase =>
     phrase.length <= 33 ? `<span class="line-end">${phrase}</span>` : phrase);
 }
 
 function abstract(p) {
   const hints = p.hyphenation ? ` data-hyphenation="${escape(p.hyphenation)}"` : '';
+  const notes = p.abstractNotes;
+  expect(notes == null || (Array.isArray(notes) && notes.length === p.abstract.length),
+    'Provide one abstractNotes entry per paragraph or omit abstractNotes');
+  const parts = p.abstract.map((s,i) => {
+    const note = notes?.[i];
+    if (!note) return `<p>${paragraph(s)}</p>`;
+    const glyph = ['focus','project','chart'][i];
+    const heading = note.label ? `<h3>${glyph ? icon(glyph) : ''}${text(note.label,'abstract label')}</h3>` : '';
+    return `<div class="abstract-part">${heading}<p>${paragraph(s,note)}</p></div>`;
+  });
   return `<div class="prose" data-reveal${hints}>
-      ${p.abstract.map(s=>`<p>${paragraph(s)}</p>`).join('\n      ')}
+      ${parts.join('\n      ')}
     </div>`;
 }
 
