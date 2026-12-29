@@ -1,0 +1,219 @@
+{
+  "name": "DPGait",
+  "title": [
+    "Beyond Sparse Keypoints:",
+    "Dense Pose Modeling for Robust Gait Recognition"
+  ],
+  "description": "DPGait combines motion and body shape for gait recognition. Wenpeng Lang, Saihui Hou and Yongzhen Huang. ACM Multimedia 2025, Oral.",
+  "keywords": "DPGait, dense pose, gait recognition, ACM Multimedia 2025",
+  "url": "https://dpgait.github.io/",
+  "logo": "static/images/icon.webp",
+  "logoFull": "static/images/icon.png",
+  "favicon": "static/images/favicon.png",
+  "shareImage": "static/images/icon.png",
+  "venue": "ACM MM 2025",
+  "highlight": "🎙️ Oral Presentation",
+  "authors": [
+    {
+      "name": "Wenpeng Lang",
+      "url": "https://pengpenglang.github.io/",
+      "affiliations": [
+        1
+      ],
+      "citeAs": "Lang, Wenpeng"
+    },
+    {
+      "name": "Saihui Hou",
+      "url": "https://ai.bnu.edu.cn/xygk/szdw/fgj/170e0faaf01d4a0e8c50a6c889c786c3.htm",
+      "affiliations": [
+        1
+      ],
+      "citeAs": "Hou, Saihui"
+    },
+    {
+      "name": "Yongzhen Huang",
+      "url": "https://ai.bnu.edu.cn/xygk/szdw/zgj/bfed57e2f8fc4de2a6b370063517f801.htm",
+      "affiliations": [
+        1,
+        2
+      ],
+      "citeAs": "Huang, Yongzhen",
+      "corresponding": true
+    }
+  ],
+  "affiliations": [
+    "Beijing Normal University",
+    "WATRIX.AI"
+  ],
+  "resources": [
+    {
+      "label": "Paper",
+      "icon": "📜",
+      "href": "https://dl.acm.org/doi/10.1145/3746027.3755685",
+      "color": "mint"
+    },
+    {
+      "label": "Video",
+      "icon": "🎬",
+      "href": "#video",
+      "color": "rose"
+    },
+    {
+      "label": "Code",
+      "icon": "🧩",
+      "href": "https://github.com/DPGait/DPGait",
+      "color": "sky"
+    },
+    {
+      "label": "Model",
+      "icon": "🤗",
+      "href": "https://huggingface.co/pengpenglang/DPGait-Models",
+      "color": "amber"
+    },
+    {
+      "label": "Comic",
+      "icon": "✨",
+      "href": "static/comic/DPGait_comic.pdf",
+      "color": "lilac",
+      "preview": {
+        "prefix": "static/comic/DPGait",
+        "pages": 5
+      }
+    },
+    {
+      "label": "BibTeX",
+      "icon": "📚",
+      "href": "#bibtex",
+      "color": "lime"
+    }
+  ],
+  "highlights": [
+    {
+      "text": "DPGait tracks joints and **32 surface points** to capture motion and shape."
+    },
+    {
+      "text": "We model both groups separately and link them with **Cross-Group Attention**."
+    },
+    {
+      "text": "DPGait reaches **85.8% Rank-1** on SUSTech1K, ahead of silhouette baselines.",
+      "href": "#results"
+    }
+  ],
+  "video": {
+    "src": "static/videos/DPGait.mp4",
+    "duration": "3:31",
+    "width": 3840,
+    "height": 2160
+  },
+  "abstract": [
+    "Gait recognition has emerged as a promising biometric technology due to its ability to operate at a distance without subject cooperation. While pose-based methods offer advantages over appearance-based approaches in robustness and interpretability, their performance has been limited by the sparse keypoint representations of current pose estimation frameworks.",
+    "We identify two critical limitations: (1) incomplete motion representation due to insufficient keypoints for dynamic body parts, and (2) lack of shape information from minimal skeleton points. This paper presents DPGait, a novel framework that addresses these challenges through innovations in both upstream processing and downstream modeling. First, we enhance pose estimation by extending the standard COCO keypoint format with additional motion-sensitive points and shape-descriptive keypoints inspired by human mesh estimation. Second, we propose a divide-and-conquer modeling strategy that processes dense keypoints through group convolution with cross-group attention, coupled with multi-granularity supervision for improved training.",
+    "Our comprehensive experiments demonstrate state-of-the-art performance in pose-based gait recognition, achieving 85.8% rank-1 accuracy on SUSTech1K—surpassing leading silhouette-based methods for the first time. The results validate that dense pose representation combined with our novel modeling approach significantly advances the field of gait recognition."
+  ],
+  "hyphenation": "recog-ni-tion bio-metric tech-nol-ogy co-oper-ation ad-van-tages ap-pear-ance ap-proach-es ro-bust-ness inter-pret-abil-ity per-for-mance rep-re-sen-ta-tions es-ti-ma-tion frame-works lim-i-ta-tions in-com-plete rep-re-sen-ta-tion in-suf-fi-cient key-points in-for-ma-tion chal-lenges in-no-va-tions up-stream pro-cess-ing down-stream ad-di-tion-al de-scrip-tive pro-cess-es con-vo-lu-tion at-ten-tion gran-u-lar-ity su-per-vi-sion com-pre-hen-sive ex-per-i-ments dem-on-strate achiev-ing ac-cu-ra-cy sur-pass-ing sil-hou-ette sig-nif-i-cant-ly",
+  "paperPdf": "https://dl.acm.org/doi/pdf/10.1145/3746027.3755685",
+  "method": {
+    "motivation": {
+      "comparisonTitle": "Which Cues Describe Gait?",
+      "comparisonText": "Silhouettes show body shape. Keypoints track joint motion. **DPGait combines both cues.**",
+      "title": "What Do Sparse Keypoints Miss?",
+      "text": "Sparse poses can miss subtle head and foot movements. DPGait adds keypoints there and tracks **32 surface points** to capture body shape.",
+      "image": "static/images/introduction.png",
+      "thumbnail": "static/images/introduction.webp",
+      "width": 1050,
+      "height": 982,
+      "alt": "Comparison of silhouettes, sparse poses and DPGait heatmaps with a radar chart of recognition results",
+      "sequenceLabel": "Walking Sequence",
+      "caption": "Lines connect joints. Dots mark surface points.",
+      "sequences": [
+        [
+          ["static/images/gait/2-1.webp", 201, 325],
+          ["static/images/gait/2-2.webp", 196, 325],
+          ["static/images/gait/2-3.webp", 200, 325],
+          ["static/images/gait/2-4.webp", 195, 325],
+          ["static/images/gait/2-5.webp", 189, 325],
+          ["static/images/gait/2-6.webp", 182, 325],
+          ["static/images/gait/2-7.webp", 176, 325]
+        ],
+        [
+          ["static/images/gait/1-1.webp", 201, 365],
+          ["static/images/gait/1-2.webp", 195, 365],
+          ["static/images/gait/1-3.webp", 196, 365],
+          ["static/images/gait/1-4.webp", 194, 365],
+          ["static/images/gait/1-5.webp", 188, 365],
+          ["static/images/gait/1-6.webp", 181, 365],
+          ["static/images/gait/1-7.webp", 176, 365]
+        ],
+        [
+          ["static/images/gait/3-1.webp", 202, 301],
+          ["static/images/gait/3-2.webp", 201, 301],
+          ["static/images/gait/3-3.webp", 200, 301],
+          ["static/images/gait/3-4.webp", 195, 301],
+          ["static/images/gait/3-5.webp", 191, 301],
+          ["static/images/gait/3-6.webp", 186, 301],
+          ["static/images/gait/3-7.webp", 183, 301]
+        ],
+        [
+          ["static/images/gait/4-1.webp", 202, 288],
+          ["static/images/gait/4-2.webp", 202, 288],
+          ["static/images/gait/4-3.webp", 200, 288],
+          ["static/images/gait/4-4.webp", 194, 288],
+          ["static/images/gait/4-5.webp", 194, 288],
+          ["static/images/gait/4-6.webp", 185, 288],
+          ["static/images/gait/4-7.webp", 182, 288]
+        ]
+      ]
+    },
+    "architecture": {
+      "title": "How Does DPGait Encode Gait?",
+      "image": "static/images/architecture.webp",
+      "animation": "static/images/architecture.gif",
+      "width": 1498,
+      "height": 614,
+      "alt": "DPGait maps skeletal and surface keypoints to heatmaps, processes them in four stages and combines them for recognition.",
+      "steps": [
+        {"title": "Pose Encoding", "text": "We use one set of heatmaps for joints and another for surface points."},
+        {"title": "Cross-Group Attention", "text": "Grouped convolutions model motion in four stages. Attention links the groups."},
+        {"title": "Joint Supervision", "text": "We apply a loss to each group and a third loss to their combined features."}
+      ]
+    }
+  },
+  "results": "results.json",
+  "acknowledgement": {
+    "text": "We thank the teams behind these three projects for supporting our research.",
+    "links": [
+      {
+        "name": "MMPose",
+        "url": "https://github.com/open-mmlab/mmpose",
+        "team": "OpenMMLab",
+        "icon": "pose",
+        "text": "A toolbox and benchmark for human pose estimation."
+      },
+      {
+        "name": "OpenGait",
+        "url": "https://github.com/ShiqiYu/OpenGait",
+        "team": "SUSTech-IVU",
+        "icon": "steps",
+        "text": "A flexible framework for building and evaluating gait recognition models."
+      },
+      {
+        "name": "FastPoseGait",
+        "url": "https://github.com/BNU-IVC/FastPoseGait",
+        "team": "BNU-IVC",
+        "icon": "speed",
+        "text": "A framework for recognizing gait from sequences of human poses."
+      }
+    ]
+  },
+  "citation": {
+    "key": "peng2025dpgait",
+    "type": "inproceedings",
+    "booktitle": "Proceedings of the 33rd ACM International Conference on Multimedia",
+    "year": 2025,
+    "doi": "10.1145/3746027.3755685"
+  },
+  "analytics": {
+    "host": "dpgait.github.io",
+    "id": "G-PYVRSFMDRL"
+  }
+}

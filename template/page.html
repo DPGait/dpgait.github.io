@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{head}}
+</head>
+<body id="top">
+  {{navigation}}
+  {{header}}
+  <main>
+    {{sections}}
+  </main>
+  <footer>
+    <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 20Q190 -17 380 16T750 16T1110 18T1440 10V90H0Z" fill="var(--wave-back)" opacity=".7"/>
+      <path d="M0 13Q165 44 362 19T760 19T1088 14T1440 20V90H0Z" fill="var(--wave-mid)" opacity=".52"/>
+      <path d="M0 42Q200 5 391 37T745 38T1109 39T1440 32V90H0Z" fill="var(--wave-front)" opacity=".28"/>
+    </svg>
+    <p>The website code was modified from the <a href="https://github.com/nerfies/nerfies.github.io">nerfies</a> project. Thanks for their excellent work.</p>
+    <p>Page design inspired by <a href="https://eth-ait.github.io/GaussianWardrobe/">Gaussian Wardrobe</a>.</p>
+  </footer>
+  <a class="back-top" href="#top" aria-label="Back to top" hidden>{{icon:up}}</a>
+  <dialog id="viewer" aria-labelledby="view-label">
+    <div class="viewer-bar">
+      <span id="view-label"></span>
+      <button type="button" id="zoom" aria-label="Zoom in" aria-pressed="false">{{icon:zoom}}</button>
+      <a id="original" target="_blank" rel="noopener" aria-label="Open original image in a new tab">↗</a>
+      <button type="button" id="close" aria-label="Close viewer" autofocus>{{icon:close}}</button>
+    </div>
+    <div class="viewport"><img alt=""><p class="preview-error" role="status" hidden>Preview unavailable. Use ↗ to open the original file.</p></div>
+    <div class="stepper" hidden>
+      <button type="button" class="prev" aria-label="Previous frame">{{icon:previous}}</button>
+      <span aria-live="polite"></span>
+      <button type="button" class="next" aria-label="Next frame">{{icon:next}}</button>
+    </div>
+  </dialog>
+</body>
+</html>
