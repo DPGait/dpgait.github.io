@@ -91,14 +91,27 @@
     if (!methodPicker) return syncDiagram();
     const methodTabs = all('[role=tab]',methodPicker);
     const methodBody = $('.method-body');
+    let resize;
     function showMethod(index, animate = true) {
+      // A second click starts at the current visual height, even mid-transition.
+      const smooth = animate && !reduced.matches && methodBody.animate;
+      const from = smooth && methodBody.getBoundingClientRect().height;
+      resize?.cancel();
       methodTabs.forEach((tab,i) => {
         tab.tabIndex = i === index ? 0 : -1;
         tab.setAttribute('aria-selected',String(i === index));
         document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== index;
       });
       syncDiagram();
-      if (animate) reveal($('.method-panel:not([hidden])',methodBody),5,280);
+      if (!smooth) return;
+      const to = methodBody.getBoundingClientRect().height;
+      if (Math.abs(to - from) > 1) {
+        resize = methodBody.animate([
+          {height:from+'px',overflow:'clip'},
+          {height:to+'px',overflow:'clip'}
+        ],{duration:320,easing});
+      }
+      reveal($('.method-panel:not([hidden])',methodBody),5,280);
     }
     methodTabs.forEach((tab,index) => {
       tab.onclick = () => {

@@ -167,17 +167,20 @@ h2 span[aria-hidden] {display:inline-block;font-size:.84em;margin-right:.09em;ve
 .summary strong,.summary a {color:var(--tint);font-weight:640}
 
 /* Keep every pose at its original aspect ratio. On phones the strip scrolls. */
-.sequences {display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;min-width:0}
-.frames {display:flex;gap:clamp(5px,.55vw,8px);align-items:flex-start;justify-content:center}
+.sequences {display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
 #strip {container-type:inline-size;width:100%}
-.frames {min-height:min(25.5cqw,247px)}
+.frames {
+  display:flex;gap:clamp(5px,.55vw,8px);align-items:flex-start;justify-content:center;
+  /* Leave enough room for taller sequences to keep repeated arrow clicks in reach. */
+  min-height:min(247px,26cqw - 16px);
+}
 .frame {display:block;flex:1 1 auto;min-width:0;overflow:hidden;border-radius:6px;cursor:zoom-in}
 .frame img {width:100%;max-height:247px;object-fit:contain}
 .subject-picker,.stepper {display:flex;justify-content:center;align-items:center;gap:12px}
 .subject-picker {flex-wrap:wrap;margin-inline:auto}
 .subject-picker [data-subject] {padding:3px;border-radius:10px;border:2px solid transparent;transition:border-color .2s,transform .2s;opacity:.72}
 .subject-picker [aria-pressed=true] {border-color:#0c9481;opacity:1}
-.subject-picker img {border-radius:5px;object-fit:cover;width:40px;height:54px}
+.subject-picker img {border-radius:5px;object-fit:cover;width:clamp(40px,4.4vw,52px);height:clamp(54px,6vw,70px)}
 .prev,.next,.viewer-bar button,.viewer-bar a,.back-top {
   display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f0f7f5;color:#2a5852;
   transition:background .2s,color .2s;
@@ -256,12 +259,6 @@ h2 span[aria-hidden] {display:inline-block;font-size:.84em;margin-right:.09em;ve
   overflow-anchor:none;min-width:0;padding:18px clamp(15px,2vw,25px);
   background:linear-gradient(transparent,white 114px),linear-gradient(105deg,#f0faf8,#f6f4ff);
   border:1px solid var(--line);border-radius:17px;
-}
-/* The hidden panel still sizes the grid, with no focus, pointer or screen reader access. */
-@media screen {
-  .method-picker:not([hidden])+.method-body {display:grid}
-  .method-panel {grid-area:1/1;min-width:0;display:grid;align-content:center}
-  .method-body>.method-panel[hidden] {display:grid!important;visibility:hidden;pointer-events:none}
 }
 .method-body h3 {font-size:1.12rem;line-height:1.32;font-weight:620;margin:0;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
 .method-body p {text-wrap:balance;line-height:1.48}
@@ -429,8 +426,7 @@ dialog::backdrop {background:#072d2db0}
   .figures p:not(.caption) {margin-bottom:11px}
   .method-body h3 {font-size:1.07rem}
   .method-body p:not(.caption) {font-size:.96rem}
-  .method-panel {align-content:stretch}
-  .pipeline {justify-content:center;gap:14px}
+  .pipeline {gap:14px}
   .pipeline:has(.pipeline-steps) {padding-block:10px 0}
   .pipeline figcaption {max-width:480px}
   .pipeline-steps {grid-template-columns:1fr;gap:0;text-align:left}
@@ -461,7 +457,7 @@ dialog::backdrop {background:#072d2db0}
   .summary li::before {left:0}
   .summary li+li {margin-top:8px}
   #strip {overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#b1d7ce transparent}
-  .frames {min-width:590px;min-height:150px;gap:7px;margin-bottom:2px}
+  .frames {min-width:590px;min-height:max(137px,26cqw - 16px);gap:7px;margin-bottom:2px}
   .frame {scroll-snap-align:start}
   .subject-picker {gap:6px}
   .subject-picker img {width:32px;height:40px}
@@ -526,7 +522,7 @@ dialog::backdrop {background:#072d2db0}
   body::before {display:none}
   .section {margin-top:28px}
   .result-panel[hidden],.method-panel[hidden] {display:block!important}
-  .method-panel {display:block;grid-area:auto}
+  .method-panel+.method-panel {margin-top:24px}
   .chapters,.method-picker,.motion-toggle,.table-picker,.subject-picker,.back-top,#copy,.cinema {display:none!important}
   .table-scroll {overflow:visible}
   table {font-size:9px}
