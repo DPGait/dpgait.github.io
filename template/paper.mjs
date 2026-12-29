@@ -1,5 +1,5 @@
 import {asset, escape, expect, external, href, text} from './markup.mjs';
-import {icon} from './icons.mjs';
+import {icon, sprig} from './icons.mjs';
 
 export function titleLines(title) {
   return title.map((line,i) => i ? `<span>${escape(line)}</span>` : escape(line)).join(' ');
@@ -76,14 +76,20 @@ export function masthead(p, visible) {
   const {name,logo,venue,highlight,authors,affiliations=[],resources=[]} = p;
   const mark = logo ? `<img src="${asset(logo)}" width="96" height="96" alt="" fetchpriority="high">` : '';
   const zoom = logo && p.logoFull;
+  const decorated = p.titleOrnament === 'sprigs';
+  expect(!p.titleOrnament || decorated, 'Unknown titleOrnament, use "sprigs" or omit it');
   const badges = [venue && escape(venue),highlight && `<strong>${escape(highlight)}</strong>`].filter(Boolean);
   const links = resources.filter(r => !['#video','#method','#results','#acknowledgement','#bibtex'].includes(r.href) || visible.has(r.href.slice(1)));
   return `<header class="masthead">
-    <div class="wordmark">
-      ${zoom ? `<a href="${asset(p.logoFull)}" data-view data-caption="${escape(name)} logo" aria-label="Enlarge ${escape(name)} logo">${mark}</a>` : mark}
-      <span>${escape(name)}</span>
+    <div class="paper-heading">
+      <div class="wordmark">
+        ${decorated ? sprig('left') : ''}
+        ${zoom ? `<a href="${asset(p.logoFull)}" data-view data-caption="${escape(name)} logo" aria-label="Enlarge ${escape(name)} logo">${mark}</a>` : mark}
+        <span>${escape(name)}</span>
+        ${decorated ? sprig('right') : ''}
+      </div>
+      <h1>${titleLines(p.title)}</h1>
     </div>
-    <h1>${titleLines(p.title)}</h1>
     ${badges.length ? `<p class="venue">${badges.join(' <span aria-hidden="true">·</span> ')}</p>` : ''}
     <p class="authors">
       ${authors.map(a=>authorLink(a,affiliations)).join('\n      ')}

@@ -80,9 +80,23 @@ body::before {
 }
 .masthead,.section,footer {text-align:center}
 .masthead {padding:clamp(17px,2.1vw,30px) var(--gutter) 0}
+.paper-heading {width:fit-content;max-width:100%;margin-inline:auto}
 .wordmark {
   display:flex;align-items:center;justify-content:center;gap:.16em;margin:0 auto 12px;
+  max-width:var(--heading-ink,100%);
   font-size:clamp(3.1rem,5.3vw,4.5rem);font-weight:800;line-height:1.04;
+}
+.sprig {container-type:inline-size;flex:1 1 0;width:0;min-width:0;pointer-events:none}
+.sprig-left {color:#48afa1;--leaf:#97dbcb;transform:scaleX(-1)}
+.sprig-right {color:#808dd5;--leaf:#c0c6f6}
+.sprig svg {display:block;width:100%;height:.9em}
+.sprig svg+svg {display:none}
+@container (max-width:100px) {
+  .sprig svg {display:none}
+  .sprig svg+svg {display:block;max-height:1em;height:125cqi}
+}
+@container (max-width:11px) {
+  .sprig svg+svg {display:none}
 }
 .wordmark a {flex:none;cursor:zoom-in;border-radius:50%}
 .wordmark img {width:clamp(54px,1.08em,80px);height:auto;border-radius:50%;box-shadow:0 2px 7px #167d7618}
@@ -420,6 +434,9 @@ dialog::backdrop {background:#072d2db0}
 @media (max-width:700px) {
   .masthead {padding-top:9px}
   .wordmark {gap:10px;margin-bottom:10px;font-size:clamp(2.85rem,11.25vw,3.5rem)}
+  .paper-heading:has(.sprig) .wordmark {font-size:clamp(2.85rem,9.4vw,3.5rem)}
+  .sprig-left {margin-right:-4px}
+  .sprig-right {margin-left:-4px}
   h1 {font-size:clamp(1.48rem,4.8vw,1.9rem);line-height:1.18}
   .venue {font-size:1.04rem;margin:10px 0 6px}
   .authors {font-size:1.02rem;gap:2px 14px}
@@ -487,6 +504,7 @@ dialog::backdrop {background:#072d2db0}
 }
 @media (forced-colors:active) {
   .wordmark span {color:CanvasText}
+  .sprig {visibility:hidden}
   [aria-pressed=true] {outline:2px solid Highlight}
 }
 @media print {

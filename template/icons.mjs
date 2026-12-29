@@ -14,3 +14,22 @@ const glyphs = {
   previous:'<path d="m15 6-6 6 6 6"/>', next:'<path d="m9 6 6 6-6 6"/>'
 };
 export const icon = key => '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+glyphs[key]+'</svg>';
+
+// The short version keeps individual leaves legible beside a wrapped title.
+export function sprig(side) {
+  return `<i class="sprig sprig-${side}" aria-hidden="true">
+        <svg viewBox="0 0 210 64" preserveAspectRatio="none" focusable="false">
+          <path d="M2 38Q88 61 183 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path fill="currentColor" d="M31 44Q12 42 9 24Q25 25 31 44M74 46Q50 40 48 17Q67 22 74 46M121 42Q96 37 94 11Q115 19 121 42M160 32Q145 20 153 3Q167 13 160 32M176 27Q187 8 210 12Q199 29 176 27"/>
+          <path fill="var(--leaf)" d="M39 45Q25 62 5 51Q16 40 39 45M87 46Q70 68 45 57Q61 43 87 46M130 40Q117 63 91 57Q102 40 130 40M166 31Q161 52 139 52Q142 36 166 31M179 26Q196 23 207 35Q188 40 179 26"/>
+          <path fill="#ffb454" d="M82 3Q83 12 91 13Q83 14 82 23Q81 14 73 13Q81 12 82 3"/>
+          <g fill="#f98c7f"><circle cx="36" cy="24" r="3.7"/><circle cx="134" cy="22" r="4.5"/></g>
+          <circle cx="179" cy="46" r="2.8" fill="#ffb454"/>
+        </svg>
+        <svg viewBox="0 0 28 32" focusable="false">
+          <path fill="currentColor" d="M3 23Q2 9 18 3Q20 16 3 23"/>
+          <path fill="var(--leaf)" d="M2 26Q14 16 28 22Q20 32 2 26"/>
+          <circle cx="23.5" cy="12.5" r="3" fill="#f98c7f"/>
+        </svg>
+      </i>`;
+}

@@ -13,6 +13,28 @@ const ResearchPage = (() => {
     ], {duration, delay, easing, fill:'backwards'});
   }
 
+  function initTitleOrnament() {
+    const mark = $('.wordmark');
+    if (!$('.sprig',mark)) return;
+    const title = $('.paper-heading h1');
+    // A balanced line can be much shorter than its block on a phone.
+    function align() {
+      const range = document.createRange();
+      const nodes = document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
+      let width = 0;
+      while (nodes.nextNode()) {
+        range.selectNodeContents(nodes.currentNode);
+        for (const rect of range.getClientRects()) width = Math.max(width,rect.width);
+      }
+      const brand = $('span',mark).offsetWidth + ($('img',mark)?.offsetWidth || 0);
+      mark.style.setProperty('--heading-ink',Math.max(width,brand + 3 * parseFloat(getComputedStyle(mark).gap)) + 'px');
+    }
+    align();
+    document.fonts?.ready.then(align);
+    if ('ResizeObserver' in window) new ResizeObserver(align).observe(title);
+    else addEventListener('resize',align);
+  }
+
   function initReveals() {
     // Only observe below-the-fold content. No script is required for first paint.
     if ('IntersectionObserver' in window && !reduced.matches) {
@@ -29,6 +51,7 @@ const ResearchPage = (() => {
       });
       if (scrollY < 10 && !location.hash) {
         all('.wordmark img, .wordmark span').forEach((el,i) => reveal(el, 8, 460, [45,0,90][i]));
+        all('.sprig svg').forEach(el => reveal(el, 5, 520, 95));
         reveal($('.resources'), 7, 420, 80);
       }
     }
@@ -198,6 +221,7 @@ const ResearchPage = (() => {
     }
   }
 
+  initTitleOrnament();
   initHyphenation();
   initTables();
   initCopy();

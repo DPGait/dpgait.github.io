@@ -1,5 +1,6 @@
 {
   "name": "DPGait",
+  "titleOrnament": "sprigs",
   "title": [
     "Beyond Sparse Keypoints:",
     "Dense Pose Modeling for Robust Gait Recognition"
