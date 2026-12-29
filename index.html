@@ -1,370 +1,169 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="Beyond Sparse Keypoints: Dense Pose Modeling for Robust Gait Recognition">
-  <meta name="keywords" content="DPGait">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beyond Sparse Keypoints: Dense Pose Modeling for Robust Gait Recognition</title>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/favicon.png">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
+  <title>DPGait · Beyond Sparse Keypoints: Dense Pose Modeling for Robust Gait Recognition</title>
+  <meta name="description" content="DPGait combines motion and body shape for gait recognition. Wenpeng Lang, Saihui Hou and Yongzhen Huang. ACM Multimedia 2025, Oral.">
+  <meta name="keywords" content="DPGait, dense pose, gait recognition, ACM Multimedia 2025">
+  <meta name="theme-color" content="#f3fcf9">
+  <meta name="citation_title" content="Beyond Sparse Keypoints: Dense Pose Modeling for Robust Gait Recognition">
+  <meta name="citation_author" content="Lang, Wenpeng">
+  <meta name="citation_author" content="Hou, Saihui">
+  <meta name="citation_author" content="Huang, Yongzhen">
+  <meta name="citation_conference_title" content="Proceedings of the 33rd ACM International Conference on Multimedia">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_doi" content="10.1145/3746027.3755685">
+  <link rel="canonical" href="https://dpgait.github.io/">
+  <meta property="og:url" content="https://dpgait.github.io/">
+  <meta name="citation_pdf_url" content="https://dl.acm.org/doi/pdf/10.1145/3746027.3755685">
+  <meta property="og:title" content="DPGait · Beyond Sparse Keypoints">
+  <meta property="og:description" content="Dense Pose Modeling for Robust Gait Recognition · ACM MM 2025 · 🎙️ Oral Presentation">
+  <meta property="og:image" content="https://dpgait.github.io/static/images/icon.png">
+  <link rel="icon" href="static/images/favicon.png">
+  <link rel="apple-touch-icon" href="static/images/icon.png">
+  <meta name="site-analytics" content="G-PYVRSFMDRL" data-host="dpgait.github.io">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script src="static/js/index.js" defer></script>
 </head>
+<body id="top">
+  <a class="skip" href="#summary">Skip to research</a>
+  <nav class="chapters" aria-label="Page sections">
+    <button class="nav-toggle" type="button" aria-controls="chapter-links" aria-expanded="false" hidden>
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <span>Overview</span><span class="sr"> · Page sections</span>
+    </button>
+    <div id="chapter-links">
+      <a href="#top" aria-current="location">Overview</a>
+      <a href="#video">Video</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#acknowledgement">Acknowledgement</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+  </nav>
+  <header class="masthead">
+    <div class="wordmark">
+      <img src="static/images/icon.webp" width="96" height="96" alt="" fetchpriority="high">
+      <span>DPGait</span>
+    </div>
+    <h1>Beyond Sparse Keypoints: <span>Dense Pose Modeling for Robust Gait Recognition</span></h1>
+    <p class="venue">ACM MM 2025 <span aria-hidden="true">·</span> <strong>🎙️ Oral Presentation</strong></p>
+    <p class="authors">
+      <span><a href="https://pengpenglang.github.io/">Wenpeng Lang</a><sup>1</sup></span>
+      <span><a href="https://ai.bnu.edu.cn/xygk/szdw/fgj/170e0faaf01d4a0e8c50a6c889c786c3.htm">Saihui Hou</a><sup>1</sup></span>
+      <span><a href="https://ai.bnu.edu.cn/xygk/szdw/zgj/bfed57e2f8fc4de2a6b370063517f801.htm">Yongzhen Huang</a><sup>1,2</sup><span class="corresponding" title="Corresponding author"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span class="sr"> (corresponding author)</span></span></span>
+    </p>
+    <p class="affiliations"><span><sup>1</sup>Beijing Normal University</span><span><sup>2</sup>WATRIX.AI</span></p>
+    <nav class="resources" aria-label="Project resources">
+      <a href="https://dl.acm.org/doi/10.1145/3746027.3755685" data-color="mint" target="_blank" rel="noopener"><span aria-hidden="true">📜</span>Paper</a>
+      <a href="#video" data-color="rose"><span aria-hidden="true">🎬</span>Video</a>
+      <a href="https://github.com/DPGait/DPGait" data-color="sky" target="_blank" rel="noopener"><span aria-hidden="true">🧩</span>Code</a>
+      <a href="https://huggingface.co/pengpenglang/DPGait-Models" data-color="amber" target="_blank" rel="noopener"><span aria-hidden="true">🤗</span>Model</a>
+      <a href="#bibtex" data-color="lime"><span aria-hidden="true">📚</span>BibTeX</a>
+    </nav>
+  </header>
+  <main>
+    <section class="summary measure" id="summary" aria-labelledby="summary-h">
+      <h2 id="summary-h"><span aria-hidden="true">💡</span> TL;DR</h2>
+      <ul>
+        <li>DPGait tracks joints and <strong>32 surface points</strong> to capture motion and shape.</li>
+        <li>We model both groups separately and link them with <strong>Cross-Group Attention</strong>.</li>
+        <li>DPGait reaches <a href="#results">85.8% Rank-1</a> on SUSTech1K, ahead of silhouette baselines.</li>
+      </ul>
+    </section>
 
-<body>
+    <section id="video" class="section measure" aria-labelledby="video-h">
+      <h2 id="video-h" data-reveal><span aria-hidden="true">🎬</span> Video</h2>
+      <div class="cinema" data-reveal>
+      <video width="3840" height="2160" preload="none" controls playsinline aria-label="DPGait paper presentation" src="static/videos/DPGait.mp4">
+        <a href="static/videos/DPGait.mp4">Open the DPGait presentation</a>
+      </video>
+    </div>
+    <p class="media-error" role="status" hidden>This browser could not play the video. <a href="static/videos/DPGait.mp4">Open the original MP4</a> in a player that supports H.264.</p>
+    <noscript><a class="text-link" href="static/videos/DPGait.mp4">Open Original Video ↗</a></noscript>
+    </section>
 
-  <!-- <nav class="navbar" role="navigation" aria-label="main navigation"> -->
-  <!-- <div class="navbar-brand">
-    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-    </a>
-  </div> -->
-  <!-- <div class="navbar-menu">
-    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-      <a class="navbar-item" href="https://keunhong.com">
-      <span class="icon">
-          <i class="fas fa-home"></i>
-      </span>
-      </a> -->
+    <section id="abstract" class="section measure" aria-labelledby="abstract-h">
+      <h2 id="abstract-h" data-reveal><span aria-hidden="true">📖</span> Abstract</h2>
+      <div class="prose" data-reveal data-hyphenation="recog-ni-tion bio-metric tech-nol-ogy co-oper-ation ad-van-tages ap-pear-ance ap-proach-es ro-bust-ness inter-pret-abil-ity per-for-mance rep-re-sen-ta-tions es-ti-ma-tion frame-works lim-i-ta-tions in-com-plete rep-re-sen-ta-tion in-suf-fi-cient key-points in-for-ma-tion chal-lenges in-no-va-tions up-stream pro-cess-ing down-stream ad-di-tion-al de-scrip-tive pro-cess-es con-vo-lu-tion at-ten-tion gran-u-lar-ity su-per-vi-sion com-pre-hen-sive ex-per-i-ments dem-on-strate achiev-ing ac-cu-ra-cy sur-pass-ing sil-hou-ette sig-nif-i-cant-ly">
+      <p>Gait recognition has emerged as a promising biometric technology due to its ability to operate at a distance without subject cooperation. While pose-based methods offer advantages over appearance-based approaches in robustness and interpretability, their performance has been limited by the sparse keypoint representations of current <span class="line-end">pose estimation frameworks.</span></p>
+      <p>We identify two critical limitations: (1) incomplete motion representation due to insufficient keypoints for dynamic body parts, and (2) lack of shape information from minimal skeleton points. This paper presents DPGait, a novel framework that addresses these challenges through innovations in both upstream processing and downstream modeling. First, we enhance pose estimation by extending the standard COCO keypoint format with additional motion-sensitive points and shape-descriptive keypoints inspired by human mesh estimation. Second, we propose a divide-and-conquer modeling strategy that processes dense keypoints through group convolution with cross-group attention, coupled with multi-granularity supervision <span class="line-end">for improved training.</span></p>
+      <p>Our comprehensive experiments demonstrate state-of-the-art performance in pose-based gait recognition, achieving 85.8% rank-1 accuracy on SUSTech1K—surpassing leading silhouette-based methods for the first time. The results validate that dense pose representation combined with our novel modeling approach significantly advances the field <span class="line-end">of gait recognition.</span></p>
+    </div>
+    </section>
 
-  <!-- <div class="navbar-item has-dropdown is-hoverable">
-        <a class="navbar-link">
-          More Research
-        </a>
-        <div class="navbar-dropdown">
-          <a class="navbar-item" href="https://hypernerf.github.io">
-            HyperNeRF
+    <section id="method" class="section wide" aria-labelledby="method-h">
+      <h2 id="method-h" data-reveal><span aria-hidden="true">🧩</span> Method</h2>
+      <div style="display:flex;align-items:center;justify-content:space-evenly">
+        <img src="static/images/introduction.png" alt="Comparison of gait representations" style="width:40%">
+        <img src="static/images/visualize.png" alt="Visualization of dense points" style="width:38%">
+      </div>
+    </section>
+
+    <section id="results" class="section wide" aria-labelledby="results-h">
+      <h2 id="results-h" data-reveal><span aria-hidden="true">📊</span> Performance Comparison</h2>
+      <img src="static/images/result.png" alt="Performance comparison across gait recognition datasets">
+    </section>
+
+    <section id="acknowledgement" class="section measure" aria-labelledby="acknowledgement-h">
+      <h2 id="acknowledgement-h" data-reveal><span aria-hidden="true">🙏</span> Acknowledgement</h2>
+      <div class="prose thanks" data-reveal>
+      <p>We thank the teams behind these three projects for supporting our research.</p>
+      <ul><li>
+          <a href="https://github.com/open-mmlab/mmpose" target="_blank" rel="noopener">
+            <span class="credit-symbol"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><path d="M3 8c5 3 13 3 18 0M12 10v4m-5 7 5-7 5 7"/></svg></span>
+            <span class="credit-label"><strong>MMPose</strong>
+            <span>OpenMMLab</span></span>
+            <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
           </a>
-          <a class="navbar-item" href="https://nerfies.github.io">
-            Nerfies
+          <p>A toolbox and benchmark for human pose estimation.</p>
+        </li>
+        <li>
+          <a href="https://github.com/ShiqiYu/OpenGait" target="_blank" rel="noopener">
+            <span class="credit-symbol"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c-2-3-2-8 1-9 3-1 5 4 4 8l-5 1ZM5 17l4-1 .4 1.8a2 2 0 0 1-4 1ZM20 10c2-3 2-8-1-9-3-1-5 4-4 8l5 1Zm-1 3-4-1-.4 1.8a2 2 0 0 0 4 1Z" transform="translate(0 1)"/></svg></span>
+            <span class="credit-label"><strong>OpenGait</strong>
+            <span>SUSTech-IVU</span></span>
+            <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
           </a>
-          <a class="navbar-item" href="https://latentfusion.github.io">
-            LatentFusion
+          <p>A flexible framework for building and evaluating gait recognition models.</p>
+        </li>
+        <li>
+          <a href="https://github.com/BNU-IVC/FastPoseGait" target="_blank" rel="noopener">
+            <span class="credit-symbol"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3 6 13h6l-1 8 10-12h-7l1-6ZM3 8h3M2 17h5"/></svg></span>
+            <span class="credit-label"><strong>FastPoseGait</strong>
+            <span>BNU-IVC</span></span>
+            <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
           </a>
-          <a class="navbar-item" href="https://photoshape.github.io">
-            PhotoShape
-          </a>
-        </div>
-      </div>
-    </div> -->
-
-  <!-- </div> -->
-  <!-- </nav> -->
-
-
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title" style="font-size: 2.5rem;">
-              <img src="./static/images/icon.webp" style="height: 4%; width: 4%; vertical-align: middle;">
-              Beyond Sparse Keypoints: <br /> Dense
-              Pose Modeling for Robust Gait Recognition</h1>
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <a href="https://pengpenglang.github.io/">Wenpeng Lang</a><sup>1</sup>,</span>
-              <span class="author-block">
-                <a href="https://ai.bnu.edu.cn/xygk/szdw/fgj/170e0faaf01d4a0e8c50a6c889c786c3.htm">Saihui
-                  Hou</a><sup>1</sup>,</span>
-              <span class="author-block">
-                <a href="https://ai.bnu.edu.cn/xygk/szdw/zgj/bfed57e2f8fc4de2a6b370063517f801.htm">Yongzhen
-                  Huang</a><sup>1,2 ✉</sup>
-              </span>
-            </div>
-
-            <div class="is-size-5 publication-authors">
-              <span class="author-block"><sup>1</sup>Beijing Normal University</span>
-              <span class="author-block"><sup>2</sup>WATRIX.AI</span>
-            </div>
-
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <!-- PDF Link. -->
-                <span class="link-block">
-                  <a href="https://dl.acm.org/doi/pdf/10.1145/3746027.3755685"
-		    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                    </span>
-                    <span>Paper</span>
-                  </a>
-                  <!-- Code Link. -->
-                  <span class="link-block">
-                    <a href="https://github.com/DPGait/DPGait"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fab fa-github"></i>
-                      </span>
-                      <span>Code</span>
-                    </a>
-                  </span>
-                  <!-- Dataset Link. -->
-                  <span class="link-block">
-                <a href="https://huggingface.co/pengpenglang/DPGait-Models"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="far fa-images"></i>
-                  </span>
-                  <span>Model</span>
-                  </a>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
+          <p>A framework for recognizing gait from sequences of human poses.</p>
+        </li></ul>
     </div>
-  </section>
+    </section>
 
-  <section class="hero teaser">
-    <div class="container is-max-desktop"
-      style="display: flex; justify-content: center; align-items: center; gap: 50px;">
-      <img src="./static/images/introduction.png" alt="Teaser image 1" style="width: 40%; height: auto;" />
-      <img src="./static/images/visualize.png" alt="Teaser image 2" style="width: 38%; height: auto;" />
-    </div>
-    <center><b>Left: </b>Motivation of DPGait approach.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Right: </b>Visualization of
-      dense points.</center>
-  </section>
-
-
-  <!-- <section class="hero is-light is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-steve">
-          <video poster="" id="steve" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/steve.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-chair-tp">
-          <video poster="" id="chair-tp" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/chair-tp.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-shiba">
-          <video poster="" id="shiba" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/shiba.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-fullbody">
-          <video poster="" id="fullbody" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/fullbody.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-blueshirt">
-          <video poster="" id="blueshirt" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/blueshirt.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-mask">
-          <video poster="" id="mask" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/mask.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-coffee">
-          <video poster="" id="coffee" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/coffee.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-toby">
-          <video poster="" id="toby" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/toby2.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </div>
-  </div>
-</section> -->
-
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <!-- Abstract. -->
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>
-              Gait recognition has emerged as a promising biometric technology
-              due to its ability to operate at a distance without subject cooperation.
-              While pose-based methods offer advantages over appearance-based
-              approaches in robustness and interpretability, their performance
-              has been limited by the sparse keypoint representations of current
-              pose estimation frameworks.
-            </p>
-            <p>
-              We identify two critical limitations: (1) incomplete motion representation due to insufficient keypoints
-              for
-              dynamic body parts, and (2) lack of shape information from minimal
-              skeleton points. This paper presents DPGait, a novel framework that
-              addresses these challenges through innovations in both upstream
-              processing and downstream modeling. First, we enhance pose estimation by extending the standard COCO
-              keypoint format with
-              additional motion-sensitive points and shape-descriptive keypoints
-              inspired by human mesh estimation. Second, we propose a divideand-conquer modeling strategy that processes
-              dense keypoints
-              through group convolution with cross-group attention, coupled
-              with multi-granularity supervision for improved training.
-            </p>
-            <p>
-              Our comprehensive experiments demonstrate state-of-the-art performance
-              in pose-based gait recognition, achieving 85.8% rank-1 accuracy
-              on SUSTech1K—surpassing leading silhouette-based methods for
-              the first time. The results validate that dense pose representation
-              combined with our novel modeling approach significantly advances
-              the field of gait recognition.
-            </p>
-          </div>
-        </div>
-      </div>
-      <!--/ Abstract. -->
-
-      <!-- Paper video. -->
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Video</h2>
-          <div class="publication-video">
-            <iframe src="static/videos/DPGait.mp4" allow="encrypted-media" allowfullscreen
-              style="border: 1px solid black; border-radius: 1px; "></iframe>
-          </div>
-        </div>
-      </div>
-      <!--/ Paper video. -->
-    </div>
-  </section>
-
-  <!-- <section class="section">
-    <div class="container is-max-desktop">
-
-      <div class="columns is-centered">
-
-        <div class="column">
-          <div class="content">
-            <h2 class="title is-3">Visual Effects</h2>
-            <p>
-              Using <i>nerfies</i> you can create fun visual effects. This Dolly zoom effect
-              would be impossible without nerfies since it would require going through a wall.
-            </p>
-            <img src="./static/images/result1.png" alt="Teaser image 1" />
-          </div>
-        </div>
-
-        <div class="column">
-          <h2 class="title is-3">Matting</h2>
-          <div class="columns is-centered">
-            <div class="column content">
-              <p>
-                As a byproduct of our method, we can also solve the matting problem by ignoring
-                samples that fall outside of a bounding box during rendering.
-              </p>
-              <video id="matting-video" controls playsinline height="100%">
-                <source src="./static/videos/matting.mp4" type="video/mp4">
-              </video>
-            </div>
-
-          </div>
-        </div>
-      </div>
-  </section> -->
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <!-- Experimens -->
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Performance comparison</h2>
-          <div class="content has-text-justified">
-          </div>
-          <img src="./static/images/result.png" alt="Teaser image 1" />
-        </div>
-      </div>
-    </div>
-    <!-- Experimens -->
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <!-- Experimens -->
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Acknowledgement</h2>
-          <div class="content has-text-justified">
-            <p>We would like to express our gratitude to the contributors of the following frameworks and tools, which
-              were instrumental in our experiments and framework development:</p>
-            <ul>
-              <li><b><a href="https://github.com/open-mmlab/mmpose">MMPose</a></b> by OpenMMLab — A comprehensive toolbox and benchmark for pose estimation.</li>
-              <li><b><a href="https://github.com/ShiqiYu/OpenGait">OpenGait</a></b> by SUSTech-IVU — A flexible and extensible framework for gait recognition.</li>
-              <li><b><a href="https://github.com/BNU-IVC/FastPoseGait">FastPoseGait</a></b> by BNU-IVC — A user-friendly and flexible pose-based gait recognition framework.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Experimens -->
-  </section>
-
-
-  <section class="section">
-    <div class="container is-max-desktop content">
-      <center><h2 class="title is-3">BibTeX</h2></center>
-      <pre><code>@article{peng2025dpgait,
-    author    = {Wenpeng Lang, Saihui Hou and Yongzhen Huang},
-    title     = {Beyond Sparse Keypoints: Dense Pose Modeling for Robust Gait Recognition},
-    journal   = {ACM MM},
-    year      = {2025},
+    <section id="bibtex" class="section measure" aria-labelledby="bibtex-h">
+      <h2 id="bibtex-h" data-reveal><span aria-hidden="true">📚</span> BibTeX</h2>
+      <div class="reference" data-reveal>
+      <button id="copy" type="button" hidden><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy</span></button>
+      <pre><code id="citation">@inproceedings{peng2025dpgait,
+  author    = {Lang, Wenpeng and Hou, Saihui and Huang, Yongzhen},
+  title     = {Beyond Sparse Keypoints: Dense Pose Modeling for Robust Gait Recognition},
+  booktitle = {Proceedings of the 33rd ACM International Conference on Multimedia},
+  year      = {2025},
+  doi       = {10.1145/3746027.3755685}
 }</code></pre>
     </div>
-  </section>
-
-
-  <footer class="footer">
-    <p>
-      <center>The website code was modified from the <a href="https://github.com/nerfies/nerfies.github.io">nerfies</a>
-        project. Thanks for their excellent work.</center>
-    </p>
+    </section>
+  </main>
+  <footer>
+    <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 20Q190 -17 380 16T750 16T1110 18T1440 10V90H0Z" fill="var(--wave-back)" opacity=".7"/>
+      <path d="M0 13Q165 44 362 19T760 19T1088 14T1440 20V90H0Z" fill="var(--wave-mid)" opacity=".52"/>
+      <path d="M0 42Q200 5 391 37T745 38T1109 39T1440 32V90H0Z" fill="var(--wave-front)" opacity=".28"/>
+    </svg>
+    <p>The website code was modified from the <a href="https://github.com/nerfies/nerfies.github.io">nerfies</a> project. Thanks for their excellent work.</p>
+    <p>Page design inspired by <a href="https://eth-ait.github.io/GaussianWardrobe/">Gaussian Wardrobe</a>.</p>
   </footer>
-
+  <a class="back-top" href="#top" aria-label="Back to top" hidden><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a>
 </body>
-
 </html>
