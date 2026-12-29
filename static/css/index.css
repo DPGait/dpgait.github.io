@@ -284,7 +284,7 @@ h2 span[aria-hidden] {display:inline-block;font-size:.84em;margin-right:.09em;ve
 figcaption {margin:9px auto 0}
 .pipeline {display:flex;flex-direction:column;align-items:center;gap:10px}
 .pipeline .pipeline-title {color:var(--iris)}
-.pipeline .figure-link {width:min(76%,678px)}
+.pipeline .figure-link {width:100%}
 .pipeline figcaption {margin:4px auto 0;color:var(--body);width:100%}
 .pipeline-steps {list-style:none;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,194px),1fr));padding:0;gap:18px;counter-reset:stage}
 .pipeline-steps li {counter-increment:stage;--step-color:var(--accent)}
@@ -432,7 +432,6 @@ dialog::backdrop {background:#072d2db0}
   .method-panel {align-content:stretch}
   .pipeline {justify-content:center;gap:14px}
   .pipeline:has(.pipeline-steps) {padding-block:10px 0}
-  .pipeline .figure-link {width:100%}
   .pipeline figcaption {max-width:480px}
   .pipeline-steps {grid-template-columns:1fr;gap:0;text-align:left}
   .pipeline-steps li {position:relative;padding:clamp(16px,6vw,27px) 0 clamp(16px,6vw,27px) 44px}
