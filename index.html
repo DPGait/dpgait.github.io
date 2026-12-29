@@ -109,7 +109,12 @@
 
     <section id="method" class="section wide" aria-labelledby="method-h">
       <h2 id="method-h" data-reveal><span aria-hidden="true">🧩</span> Method</h2>
-      <div class="method-body" id="motivation" data-reveal><div class="figures">
+      <div class="method-picker" role="tablist" aria-label="Explore DPGait" hidden>
+    <button type="button" id="tab-motivation" role="tab" aria-controls="motivation" aria-selected="true" tabindex="0">Motivation</button>
+    <button type="button" id="tab-architecture" role="tab" aria-controls="architecture" aria-selected="false" tabindex="-1">Architecture</button>
+  </div>
+  <div class="method-body" data-reveal>
+    <div class="method-panel" id="motivation" role="tabpanel" aria-labelledby="tab-motivation"><div class="figures">
     <figure class="comparison">
     <figcaption>
       <h3>Which Cues Describe Gait?</h3>
@@ -171,6 +176,19 @@
     <p class="caption"><span id="selection" aria-live="polite" aria-atomic="true">Sequence 1 of 4.</span> Lines connect joints. Dots mark surface points.</p></div>
     </div>
   </div></div>
+    <div class="method-panel" id="architecture" role="tabpanel" aria-labelledby="tab-architecture"><figure class="pipeline">
+    <h3 class="pipeline-title">How Does DPGait Encode Gait?</h3>
+    <a href="static/images/architecture.webp" data-view data-caption="DPGait Architecture" class="figure-link">
+    <img id="architecture-figure" data-animation="static/images/architecture.gif" src="static/images/architecture.webp" width="1498" height="614"
+      loading="lazy" decoding="async" alt="DPGait maps skeletal and surface keypoints to heatmaps, processes them in four stages and combines them for recognition.">
+    <span class="expand"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+  </a>
+    <button type="button" class="motion-toggle" hidden aria-controls="architecture-figure">Play Animation</button>
+    <figcaption><ol class="pipeline-steps"><li><h3>Pose Encoding</h3><p>We use one set of heatmaps for joints and another for surface points.</p></li>
+      <li><h3>Cross-Group Attention</h3><p>Grouped convolutions model motion in four stages. Attention links the groups.</p></li>
+      <li><h3>Joint Supervision</h3><p>We apply a loss to each group and a third loss to their combined features.</p></li></ol></figcaption>
+  </figure></div>
+  </div>
     </section>
 
     <section id="results" class="section wide" aria-labelledby="results-h">

@@ -54,5 +54,72 @@
     picker.hidden = false;
   }
 
+  function initAnimation() {
+    const diagram = $('#architecture-figure');
+    if (!diagram) return () => {};
+    const still = diagram.getAttribute('src');
+    const motion = $('.motion-toggle');
+    let play = !reduced.matches;
+    function syncDiagram() {
+      const animate = play && !$('#architecture').hidden && !document.hidden;
+      const src = animate ? diagram.dataset.animation : still;
+      if (diagram.getAttribute('src') !== src) diagram.src = src;
+      motion.textContent = play ? 'Show Full Diagram' : 'Play Animation';
+    }
+    motion.onclick = () => {
+      play = !play;
+      syncDiagram();
+    };
+    reduced.addEventListener('change',() => {
+      play = !reduced.matches;
+      syncDiagram();
+    });
+    document.addEventListener('visibilitychange',syncDiagram);
+    diagram.addEventListener('error',() => {
+      if (diagram.getAttribute('src') === still) return;
+      play = false;
+      syncDiagram();
+    });
+    motion.hidden = false;
+    return syncDiagram;
+  }
+
+  function initTabs() {
+    // Without JavaScript both figures and their descriptions remain readable.
+    const methodPicker = $('.method-picker');
+    const syncDiagram = initAnimation();
+    if (!methodPicker) return syncDiagram();
+    const methodTabs = all('[role=tab]',methodPicker);
+    const methodBody = $('.method-body');
+    function showMethod(index, animate = true) {
+      methodTabs.forEach((tab,i) => {
+        tab.tabIndex = i === index ? 0 : -1;
+        tab.setAttribute('aria-selected',String(i === index));
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== index;
+      });
+      syncDiagram();
+      if (animate) reveal($('.method-panel:not([hidden])',methodBody),5,280);
+    }
+    methodTabs.forEach((tab,index) => {
+      tab.onclick = () => {
+        if (tab.getAttribute('aria-selected') !== 'true') showMethod(index);
+      };
+      tab.onkeydown = event => {
+        const count = methodTabs.length;
+        const next = {ArrowLeft:(index + count - 1) % count,ArrowRight:(index + 1) % count,
+          Home:0,End:count - 1}[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        methodTabs[next].focus({preventScroll:true});
+        if (next !== index) showMethod(next);
+      };
+    });
+    const hashIndex = () => methodTabs.findIndex(t => '#' + t.getAttribute('aria-controls') === location.hash);
+    showMethod(Math.max(0,hashIndex()),false);
+    addEventListener('hashchange',()=>{ if (hashIndex() !== -1) showMethod(hashIndex(),false); });
+    methodPicker.hidden = false;
+  }
+
   initSequences();
+  initTabs();
 })();

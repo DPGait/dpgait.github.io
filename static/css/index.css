@@ -219,10 +219,21 @@ h2 span[aria-hidden] {display:inline-block;font-size:.84em;margin-right:.09em;ve
 #abstract p {text-align:justify;text-justify:inter-word;text-align-last:start;hyphens:none}
 .line-end {display:inline-block;max-width:100%;text-align:left;hyphens:none}
 .method-picker,.table-picker {margin-inline:auto}
+.method-picker {display:grid;grid-template-columns:repeat(2,1fr);width:fit-content;max-width:100%;padding:4px;border-radius:30px;background:linear-gradient(100deg,#e5f6f0,#eeecfc);margin-bottom:15px;gap:3px}
+.method-picker button {border-radius:24px;color:#385e59;padding:6px 20px;font-size:.97rem;line-height:1.45;font-weight:520;transition:background-color .22s,color .22s}
+.method-picker button:hover {color:#006b5c;background:#d5ebe6}
+.method-picker button[aria-selected=true] {background:var(--active);color:white;box-shadow:0 2px 6px #0f6c5621}
+.method-picker button:last-child[aria-selected=true] {background:var(--iris)}
 .method-body {
   overflow-anchor:none;min-width:0;padding:18px clamp(15px,2vw,25px);
   background:linear-gradient(transparent,white 114px),linear-gradient(105deg,#f0faf8,#f6f4ff);
   border:1px solid var(--line);border-radius:17px;
+}
+/* The hidden panel still sizes the grid, with no focus, pointer or screen reader access. */
+@media screen {
+  .method-picker:not([hidden])+.method-body {display:grid}
+  .method-panel {grid-area:1/1;min-width:0;display:grid;align-content:center}
+  .method-body>.method-panel[hidden] {display:grid!important;visibility:hidden;pointer-events:none}
 }
 .method-body h3 {font-size:1.12rem;line-height:1.32;font-weight:620;margin:0;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
 .method-body p {text-wrap:balance;line-height:1.48}
@@ -243,6 +254,21 @@ h2 span[aria-hidden] {display:inline-block;font-size:.84em;margin-right:.09em;ve
 .expand {position:absolute;right:8px;top:8px;display:grid;place-items:center;background:#fffffff5;border:1px solid var(--line);color:var(--ink);width:32px;height:32px;border-radius:8px;box-shadow:0 2px 8px #123f3715;opacity:0;transition:opacity .24s}
 .figure-link:hover .expand,.figure-link:focus-visible .expand {opacity:1}
 figcaption {margin:9px auto 0}
+.pipeline {display:flex;flex-direction:column;align-items:center;gap:10px}
+.pipeline .pipeline-title {color:var(--iris)}
+.pipeline .figure-link {width:min(76%,678px)}
+.pipeline figcaption {margin:4px auto 0;color:var(--body);width:100%}
+.pipeline-steps {list-style:none;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,194px),1fr));padding:0;gap:18px;counter-reset:stage}
+.pipeline-steps li {counter-increment:stage;--step-color:var(--accent)}
+.pipeline-steps li:nth-child(2) {--step-color:var(--iris)}
+.pipeline-steps li:nth-child(3) {--step-color:var(--coral)}
+.pipeline-steps h3 {color:var(--step-color);font-size:1.01rem;margin-bottom:4px}
+.pipeline-steps h3::before {content:counter(stage,decimal-leading-zero);margin-right:7px;font-size:.82em;font-weight:650}
+.pipeline-steps p {font-size:.94rem}
+.motion-toggle {min-width:11em;align-self:center;border:1px solid #d8d5f4;border-radius:22px;padding:6px 16px;font-size:.9rem;color:var(--iris);background:#f4f3ff;font-weight:550}
+.motion-toggle:hover {background:#e8e6fd}
+.method-picker[hidden]+.method-body .pipeline {margin-top:26px}
+
 /* Real tables with group headers, selectable data and original marks. */
 .table-picker {display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:0 auto 15px}
 .table-picker button {font-weight:530;padding:7px 18px;font-size:.94rem;line-height:1.45;border-radius:23px;color:#4b5979;background:var(--card);transition:background-color .22s,color .22s}
@@ -375,10 +401,21 @@ dialog::backdrop {background:#072d2db0}
   .figures p:not(.caption) {margin-bottom:11px}
   .method-body h3 {font-size:1.07rem}
   .method-body p:not(.caption) {font-size:.96rem}
+  .method-panel {align-content:stretch}
+  .pipeline {justify-content:center;gap:14px}
+  .pipeline:has(.pipeline-steps) {padding-block:10px 0}
+  .pipeline .figure-link {width:100%}
+  .pipeline figcaption {max-width:480px}
+  .pipeline-steps {grid-template-columns:1fr;gap:0;text-align:left}
+  .pipeline-steps li {position:relative;padding:clamp(16px,6vw,27px) 0 clamp(16px,6vw,27px) 44px}
+  .pipeline-steps li+li {border-top:1px solid var(--line)}
+  .pipeline-steps h3::before {position:absolute;left:0;top:clamp(16px,6vw,27px);width:32px;line-height:32px;border-radius:50%;background:var(--card);text-align:center}
+  .method-body .pipeline-steps p {text-wrap:balance;font-size:1rem;line-height:1.56}
   .thanks ul {grid-template-columns:1fr;gap:10px}
   .thanks li {padding:12px 15px}
   .expand {opacity:1;width:26px;height:26px;font-size:.85rem}
   .comparison .expand {top:0;right:-27px}
+  .pipeline .expand {top:auto;bottom:0;right:0}
 }
 @media (max-width:700px) {
   .masthead {padding-top:9px}
@@ -398,7 +435,10 @@ dialog::backdrop {background:#072d2db0}
   .frame {scroll-snap-align:start}
   .subject-picker {gap:6px}
   .subject-picker img {width:32px;height:40px}
+  .method-picker {margin-bottom:15px}
+  .method-picker button {padding:7px 16px;font-size:.93rem}
   .caption,figcaption,.table-note {font-size:.92rem}
+  .pipeline figcaption {font-size:1rem}
   .prose {font-size:1rem;line-height:1.6}
   #abstract p {-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
   .section {margin-top:29px}
@@ -453,6 +493,7 @@ dialog::backdrop {background:#072d2db0}
   body::before {display:none}
   .section {margin-top:28px}
   .result-panel[hidden],.method-panel[hidden] {display:block!important}
+  .method-panel {display:block;grid-area:auto}
   .chapters,.method-picker,.motion-toggle,.table-picker,.subject-picker,.back-top,#copy,.cinema {display:none!important}
   .table-scroll {overflow:visible}
   table {font-size:9px}
