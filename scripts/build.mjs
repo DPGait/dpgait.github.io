@@ -22,7 +22,12 @@ function build(folder) {
   return {html,files};
 }
 
-const fontFiles = ['static/fonts/outfit-latin.woff2','static/fonts/Outfit-OFL.txt'];
+// Files referenced by the stylesheet must also ship in both exports.
+const styleAssets = [
+  'static/fonts/outfit-latin.woff2','static/fonts/Outfit-OFL.txt',
+  'static/images/video-poster.svg',
+  ...['arrow','hand','zoom-in','zoom-out'].map(name=>'static/images/cursor-'+name+'.svg')
+];
 const decode = s => s.replaceAll('&#39;',"'").replaceAll('&amp;','&');
 
 function collectFiles(html) {
@@ -32,15 +37,13 @@ function collectFiles(html) {
   for (const [,id] of html.matchAll(/(?:href="#|aria-(?:controls|labelledby|describedby)=")([^"]+)"/g)) {
     expect(targets.has(id),'Missing page target #' + id);
   }
-  const files = new Set(fontFiles);
+  const files = new Set(styleAssets);
   for (const [,path] of html.matchAll(/\s(?:href|src|poster|data-src|data-animation)="(static\/[^"]+)"/g)) {
     files.add(decode(path));
   }
   for (const [,count,prefix] of html.matchAll(/data-pages="(\d+)" data-prefix="([^"]+)"/g)) {
     for (let i=1;i<=Number(count);i++) files.add(decode(prefix) + '-' + i + '.jpg');
   }
-  // The poster is also a CSS background while the first video frame loads.
-  files.add('static/images/video-poster.svg');
   const base = realpathSync(root) + sep;
   for (const file of files) {
     asset(file);
@@ -71,7 +74,7 @@ function starter(destination) {
       if (/\.(mjs|md|html|json)$/.test(file)) copy(dir+'/'+file,folder);
     }
   }
-  const shared = [...fontFiles,'static/images/video-poster.svg','static/css/index.css',
+  const shared = [...styleAssets,'static/css/index.css',
     ...['index','viewer','video','method'].map(name=>'static/js/'+name+'.js')];
   for (const file of shared) copy(file,folder);
   for (const name of ['project','results']) copy('example/'+name+'.json',folder,'content/'+name+'.json');

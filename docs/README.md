@@ -38,6 +38,8 @@ Refresh the browser after the build. The builder replaces `index.html`, so keep 
 
 The `:root` block at the top of the stylesheet controls the theme. Start with `--accent`, `--active`, `--title-fill`, `--nav-active`, `--highlight` and the three `--wave-*` colors. Change `--column` to adjust the reading width and the position of the back-to-top button together.
 
+The four `cursor-*.svg` files in `static/images/` control the arrow, hand and zoom cursors. To change their shapes, keep the filenames and adjust the two numbers after each `url(...)` in the stylesheet. They mark the click point in pixels from the top left. Touch-only devices and forced colors use native cursors.
+
 ## ✍️ Edit the paper
 
 Only four fields are required. This is a complete minimal `content/project.json`.
