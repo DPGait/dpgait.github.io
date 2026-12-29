@@ -47,14 +47,14 @@ a:hover {text-decoration:underline}
 button {background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
 :focus-visible {outline:3px solid #12978a;outline-offset:4px}
 button,a {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-/* Keep the browser's text, player and accessibility cursors. */
+/* Let selectable text inherit the same arrow as the surrounding page. */
 @media (any-hover:hover) and (any-pointer:fine) and (forced-colors:none) {
   html {
     cursor:url("../images/cursor-arrow.svg") 2 2, default;
     --zoom-in:url("../images/cursor-zoom-in.svg") 10 10, zoom-in;
     --zoom-out:url("../images/cursor-zoom-out.svg") 10 10, zoom-out;
   }
-  :where(h1,h2,h3,p,.wordmark span,.summary li,pre,th,td,video) {cursor:auto}
+  video {cursor:auto}
   a:where([href]),button:enabled,.viewport,dialog::backdrop {
     cursor:url("../images/cursor-hand.svg") 10 2, pointer;
   }
@@ -368,7 +368,7 @@ dialog::backdrop {background:#072d2db0}
 .viewer-bar {display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
 .viewer-bar button,.viewer-bar a {flex-shrink:0}
 .viewer-bar .pdf {width:auto;padding-inline:12px;border-radius:10px;font-size:.92rem;font-weight:550}
-.stepper button:disabled {opacity:.36;cursor:default}
+.stepper button:disabled {opacity:.36;cursor:inherit}
 .viewport.is-comic {background:#f3f8f7}
 .viewport.is-comic img {box-shadow:0 3px 15px #19363013}
 .viewport.is-comic.zoomed img {width:min(1280px,max(200%,740px))}
