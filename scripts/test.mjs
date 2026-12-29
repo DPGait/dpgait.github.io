@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {renderPage} from '../template/page.mjs';
+import {renderResults} from '../template/render-results.mjs';
+
+const read = file => JSON.parse(readFileSync(new URL('../example/'+file,import.meta.url),'utf8'));
+const sample = read('project.json');
+const results = read('results.json');
+const minimal = {name:'Demo',title:['One title'],authors:[{name:'A. Writer'}],abstract:['An abstract.']};
+
+test('A paper with no optional sections has no dangling menu entries',()=>{
+  const html = renderPage(minimal);
+  assert.match(html, /href="#abstract"/);
+  assert.doesNotMatch(html, /href="#(method|summary|video|results|bibtex)"|<video|site-analytics/);
+});
+
+test('Metadata, cover and BibTeX use the same paper and authors',()=>{
+  const p = {...sample, title:['Research & practice','A test'],video:{src:'static/videos/demo.mp4'}};
+  const html = renderPage(p,results);
+  assert.match(html,/citation_title" content="Research &amp; practice A test"/);
+  assert.match(html,/class="cover-caption">Research &amp; practice <span>A test<\/span>/);
+  assert.match(html,/title\s+= \{Research &amp; practice A test\}/);
+  assert.match(html,/author\s+= \{First Author and Second Author\}/);
+  assert.match(html,/preload="none"/);
+});
+
+test('Data cannot inject markup, scripts or parent paths',()=>{
+  const html = renderPage({...minimal,name:'<em>Demo</em>'});
+  assert.ok(html.includes('&lt;em&gt;Demo&lt;/em&gt;'));
+  for (const link of ['javascript:alert(1)','static/../other/file','//example.org']) {
+    assert.throws(()=>renderPage({...minimal,resources:[{label:'Link',href:link}]}));
+  }
+  assert.throws(()=>renderPage({...minimal,authors:[{name:'A',affiliations:[2]}]}));
+});
+
+test('A diagram works alone, with animation, or beside a gallery',()=>{
+  const architecture = {image:'static/images/chart.png',alt:'A chart',text:'Description.'};
+  const single = renderPage({...minimal,method:{architecture}});
+  assert.doesNotMatch(single,/class="method-picker"|class="motion-toggle"/);
+  const motivation = {title:'Why?',text:'Read on.',sequences:[['static/images/frame.png']]};
+  const both = renderPage({...minimal,method:{motivation,architecture:{...architecture,animation:'static/images/demo.gif'}}});
+  assert.match(both,/data-animation="static\/images\/demo.gif"/);
+  assert.equal(both.match(/role="tab"/g).length,2);
+  assert.match(both,/Sequence 1 of 1/);
+});
+
+test('Result rows and table IDs are validated before writing',()=>{
+  assert.match(renderResults(results), /aria-pressed="true"/);
+  const invalid = structuredClone(results);
+  invalid.tables[0].rows[0].values.push('oops');
+  assert.throws(()=>renderResults(invalid), /expected 1 values/);
+  assert.throws(()=>renderResults({...results,defaultTable:'missing'}), /defaultTable/);
+  assert.throws(()=>renderResults({...results,tables:[...results.tables,...results.tables]}), /duplicate id/);
+});
+
+test('The PDF stays in scholarly metadata and the abstract has no duplicate link',()=>{
+  const paperPdf = 'https://example.org/paper.pdf';
+  const html = renderPage({...minimal,paperPdf});
+  assert.ok(html.includes(`name="citation_pdf_url" content="${paperPdf}"`));
+  assert.ok(!html.includes(`href="${paperPdf}"`));
+  assert.ok(!html.includes('Read the paper'));
+});
+
+test('Title ornaments are decorative and leave the title intact',()=>{
+  const html = renderPage({...minimal,titleOrnament:'sprigs'});
+  assert.equal(html.match(/class="sprig sprig-(left|right)" aria-hidden="true"/g).length,2);
+  assert.match(html, /<h1>One title<\/h1>/);
+  assert.doesNotMatch(renderPage(minimal), /class="sprig |class="abstract-part"/);
+  assert.throws(()=>renderPage({...minimal,titleOrnament:'unknown'}), /titleOrnament/);
+});
+
+test('Abstract notes escape labels and phrases, preserving paragraph text',()=>{
+  const note = {label:'A & B',terms:['<example>'],highlight:'two & three'};
+  const project = {...minimal,abstract:['An <example> of two & three in a paragraph.','Plain text.'],abstractNotes:[note,null]};
+  const html = renderPage(project);
+  assert.ok(html.includes('A &amp; B</h3>'));
+  assert.ok(html.includes('<strong>&lt;example&gt;</strong> of <mark>two &amp; three</mark>'));
+  assert.ok(html.includes('<p>Plain text.</p>'));
+  const body = html.match(/<div class="abstract-part">[\s\S]*?<p>(.*?)<\/p>/)[1];
+  assert.equal(body.replace(/<[^>]*>/g,''),'An &lt;example&gt; of two &amp; three in a paragraph.');
+  assert.throws(()=>renderPage({...minimal,abstractNotes:[]}), /abstractNotes/);
+  assert.throws(()=>renderPage({...minimal,abstractNotes:[note]}), /phrase not found/);
+  assert.throws(()=>renderPage({...minimal,abstractNotes:[{terms:['abstract'],highlight:'An abstract'}]}), /overlap/);
+});
+
+test('Comparison, sequence, diagram and credit information stay distinct',()=>{
+  const motivation = {
+    title:'Sequence',text:'Walking frames',image:'static/images/sample.png',alt:'Comparison',
+    comparisonTitle:'Shape & Motion',comparisonText:'Two cues',sequences:[['static/images/frame.webp']]
+  };
+  const architecture = {
+    image:'static/images/model.png',animation:'static/images/model.gif',alt:'Architecture',
+    steps:[{title:'First Stage',text:'Encode points'},{title:'Second Stage',text:'Combine groups'}]
+  };
+  const acknowledgement = {text:'Thanks',links:[
+    {name:'Project',team:'Research Group',url:'https://example.org',text:'Toolkit',icon:'steps'}
+  ]};
+  const html = renderPage({...minimal,method:{motivation,architecture},acknowledgement});
+  assert.match(html,/Shape &amp; Motion[\s\S]*Two cues[\s\S]*sample\.png/);
+  assert.match(html,/Walking frames[\s\S]*frame\.webp/);
+  assert.match(html,/model\.gif[\s\S]*motion-toggle[\s\S]*First Stage[\s\S]*Second Stage/);
+  assert.match(html,/credit-symbol[\s\S]*Research Group[\s\S]*Toolkit/);
+});
