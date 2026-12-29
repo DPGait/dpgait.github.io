@@ -1,0 +1,19 @@
+{
+  "defaultTable": "table-demo",
+  "methods": {
+    "Baseline": {},
+    "Proposed": { "label": "Proposed (Ours)", "ours": true }
+  },
+  "tables": [
+    {
+      "id": "table-demo",
+      "tab": "Example Benchmark",
+      "columns": ["Accuracy (%)"],
+      "rows": [
+        { "method": "Baseline", "values": ["—"] },
+        { "method": "Proposed", "values": ["—"] }
+      ],
+      "note": "Scores are pending evaluation."
+    }
+  ]
+}

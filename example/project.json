@@ -1,0 +1,36 @@
+{
+  "name": "Your Project",
+  "title": ["Your Paper Title", "A Short Description of the Contribution"],
+  "venue": "Conference · Year",
+  "authors": [
+    { "name": "First Author", "affiliations": [1] },
+    { "name": "Second Author", "affiliations": [1], "corresponding": true }
+  ],
+  "affiliations": ["Your University"],
+  "resources": [
+    { "label": "Method", "icon": "🧩", "href": "#method", "color": "mint" },
+    { "label": "Results", "icon": "📊", "href": "#results", "color": "sky" },
+    { "label": "BibTeX", "icon": "📚", "href": "#bibtex", "color": "lilac" }
+  ],
+  "highlights": [
+    { "text": "Introduce the **problem** your paper addresses." },
+    { "text": "Explain what changes with your **approach**." },
+    { "text": "Link your main finding to **the evidence**.", "href": "#results" }
+  ],
+  "abstract": [
+    "Replace this paragraph with your abstract. Give readers enough context to understand your research question, how you tested it and what you learned.",
+    "Add a second paragraph if it helps explain a key result or a limitation."
+  ],
+  "method": {
+    "motivation": {
+      "title": "What Makes This Problem Hard?",
+      "text": "Explain why the problem matters and where current approaches fall short. Add a figure when a visual comparison makes the difference easier to understand."
+    }
+  },
+  "results": "results.json",
+  "citation": {
+    "type": "misc",
+    "key": "yourPaper",
+    "year": "YYYY"
+  }
+}

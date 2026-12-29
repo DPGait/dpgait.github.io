@@ -1,5 +1,5 @@
 // Run with Node 18+. Everything in this file runs at build time.
-import {copyFileSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync} from 'node:fs';
+import {copyFileSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {renderPage} from '../template/page.mjs';
@@ -63,10 +63,28 @@ function newDirectory(name) {
   return folder;
 }
 
+function starter(destination) {
+  const {html} = build('example');
+  const folder = newDirectory(destination);
+  for (const dir of ['template','scripts','docs','example']) {
+    for (const file of readdirSync(join(root,dir))) {
+      if (/\.(mjs|md|html|json)$/.test(file)) copy(dir+'/'+file,folder);
+    }
+  }
+  const shared = [...fontFiles,'static/images/video-poster.svg','static/css/index.css',
+    ...['index','viewer','video','method'].map(name=>'static/js/'+name+'.js')];
+  for (const file of shared) copy(file,folder);
+  for (const name of ['project','results']) copy('example/'+name+'.json',folder,'content/'+name+'.json');
+  writeFileSync(join(folder,'README.md'),read('example/README.md').replaceAll('](../',']('));
+  writeFileSync(join(folder,'index.html'),html);
+  console.log('Starter ready at',folder);
+}
+
 function main(args) {
   const [mode,destination] = args;
+  if (args.length === 2 && mode === '--starter') return starter(destination);
   expect(!args.length || (args.length === 1 && mode === '--check') || (args.length === 2 && mode === '--dist'),
-    'Usage: node scripts/build.mjs [--check | --dist NEW_FOLDER]');
+    'Usage: node scripts/build.mjs [--check | --starter NEW_FOLDER | --dist NEW_FOLDER]');
   const {html,files} = build('content');
   if (mode === '--check') {
     expect(read('index.html') === html,'index.html is out of date. Run node scripts/build.mjs');
