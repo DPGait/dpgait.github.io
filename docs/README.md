@@ -74,7 +74,7 @@ Keep the paper text in `abstract`. The optional `abstractNotes` array has one en
 }
 ```
 
-`label` adds a heading, `terms` sets key phrases in bold and `highlight` marks one phrase with a tinted stroke. Each field is optional. Phrases match the first exact occurrence in that paragraph. The build reports missing or overlapping phrases so you can update the notes when the paper changes.
+`label` adds a heading. Use `terms` for key phrases and `highlight` for one main finding. Both use the same text color and background as the paragraph label. Each field is optional. Phrases match the first exact occurrence in that paragraph. The build reports missing or overlapping phrases so you can update the notes when the paper changes.
 
 ## 🎬 Add media
 
