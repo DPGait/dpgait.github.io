@@ -13,6 +13,8 @@
   "favicon": "static/images/favicon.png",
   "shareImage": "static/images/icon.png",
   "venue": "ACM MM 2025",
+  "location": "Dublin, Ireland",
+  "flag": "static/images/ireland.svg",
   "highlight": "🎙️ Oral Presentation",
   "authors": [
     {

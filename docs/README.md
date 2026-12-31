@@ -54,6 +54,7 @@ Only four fields are required. This is a complete minimal `content/project.json`
 ```
 
 - `title` accepts one or two lines. The same title appears in the header, video cover, metadata and citation. Use `venue` and `highlight` for the conference and presentation type.
+- Add `"location": "Dublin, Ireland"` to show the host city and country. For an optional flag, save its image under `static/images/` and set `"flag": "static/images/ireland.svg"`. Keep the country name in the text for screen readers.
 - Add `"titleOrnament": "sprigs"` to frame the project name with leaves. They follow the longest visible line of the paper title and simplify on narrow screens. Omit the field for a plain heading.
 - Author entries accept `url`, `citeAs`, `corresponding` and `affiliations`. Affiliation numbers start at 1 and refer to the top-level list of organization names.
 - `highlights` contains objects with `text` and an optional `href`. Surround a phrase with `**` to emphasize or link it. Each string in `abstract` becomes a paragraph. Optional `hyphenation` takes space-separated words like `recog-ni-tion bio-metric` for narrow screens.

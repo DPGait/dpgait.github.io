@@ -53,7 +53,8 @@ node scripts/test.mjs
 }
 ```
 
-- `title` 可以写一行或两行。标题、视频封面、论文元数据和 BibTeX 共享它。`venue` 和 `highlight` 适合放会议信息和报告类型。
+- `title` 可以写一行或两行。标题、视频封面、论文元数据和 BibTeX 共享它。`venue` 和 `highlight` 分别填写会议名称和报告类型。
+- 可用 `"location": "Dublin, Ireland"` 标明举办城市和国家。若要加国旗，把图片放入 `static/images/`，再设置 `"flag": "static/images/ireland.svg"`。地点文字中请保留国名，方便屏幕阅读器朗读。
 - 加入 `"titleOrnament": "sprigs"`，项目名两侧会显示枝叶。装饰外缘会对齐论文标题中最长的一行，窄屏上会切换为小叶簇。省略此字段即可关闭装饰。
 - 作者可以填写 `url`、引用名 `citeAs`、通讯作者标记 `corresponding` 和单位编号 `affiliations`。编号从 1 开始，按顶层 `affiliations` 数组的顺序对应。
 - `highlights` 每项包含 `text` 和可选的 `href`。用 `**关键词**` 表示强调或链接范围。`abstract` 每个字符串对应一段文字。手机上的英文长词可在 `hyphenation` 里用空格分隔，例如 `recog-ni-tion bio-metric`。

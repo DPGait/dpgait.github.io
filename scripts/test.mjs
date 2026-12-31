@@ -15,6 +15,20 @@ test('A paper with no optional sections has no dangling menu entries',()=>{
   assert.doesNotMatch(html, /href="#(method|summary|video|results|bibtex)"|<video|site-analytics/);
 });
 
+test('Conference location and local flag are optional and keep the venue first',()=>{
+  const project = {...minimal,venue:'Demo 2025',highlight:'Oral'};
+  const place = {...project,location:'City & Country'};
+  const flag = 'static/images/flag.svg';
+  assert.doesNotMatch(renderPage(minimal),/class="venue"/);
+  assert.doesNotMatch(renderPage(project),/venue-location/);
+  assert.match(renderPage(place),/class="venue-location">City &amp; Country<\/span>/);
+  const html = renderPage({...place,flag});
+  assert.match(html,/Demo 2025<\/span> <span class="venue-location"><img src="static\/images\/flag\.svg" alt=""> City &amp; Country<\/span> <strong>Oral<\/strong>/);
+  assert.match(html,/og:description" content="Demo 2025 · City &amp; Country · Oral"/);
+  assert.throws(()=>renderPage({...project,flag}),/location/);
+  assert.throws(()=>renderPage({...place,flag:'static/../flag.svg'}),/local path/);
+});
+
 test('Metadata, cover and BibTeX use the same paper and authors',()=>{
   const p = {...sample, title:['Research & practice','A test'],video:{src:'static/videos/demo.mp4'}};
   const html = renderPage(p,results);

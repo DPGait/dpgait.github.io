@@ -126,8 +126,20 @@ body::before {
 h1,h2 {color:var(--ink);font-weight:630;letter-spacing:-.03em;text-wrap:balance}
 h1 {font-size:clamp(1.82rem,3.18vw,2.3rem);line-height:1.16;letter-spacing:-.022em}
 h1 span {display:block}
-.venue {margin:12px 0 9px;font-size:1.2rem;font-weight:610;color:#127367}
-.venue>span {margin-inline:.23em;color:#87a09a}
+.venue {
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:1.16em;
+  margin:12px 0 9px;font-size:1.2rem;font-weight:610;color:#127367;
+}
+.venue > * + * {position:relative}
+.venue > * + *::before {
+  content:"";position:absolute;inset-inline-start:-.68em;top:calc(50% - .1em);
+  width:.2em;height:.2em;background:#87a09a;border-radius:50%;
+}
+.venue-location {color:#475d78;font-weight:530}
+.venue-location img {
+  display:inline-block;height:.76em;width:auto;margin-inline-end:.08em;vertical-align:-.04em;
+  border-radius:.12em;box-shadow:0 0 0 1px #18355214;
+}
 .venue strong {color:var(--coral)}
 .authors,.affiliations {display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline}
 .authors {gap:0 25px;font-size:1.2rem;font-weight:480}
@@ -495,6 +507,10 @@ dialog::backdrop {background:#072d2db0}
   #copy {top:8px;right:10px}
   .viewer-bar {font-size:.95rem;gap:6px;padding:10px}
   footer {margin-top:12px;font-size:.82rem;padding-block:31px 10px}
+}
+@media (max-width:560px) {
+  .venue strong:nth-child(3) {flex-basis:100%}
+  .venue strong:nth-child(3)::before {display:none}
 }
 @media (max-width:485px) {
   .resources {max-width:325px}

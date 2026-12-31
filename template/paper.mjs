@@ -31,7 +31,7 @@ export function metadata(p, visible) {
     if (p.url || /^https?:/.test(p.paperPdf)) meta('citation_pdf_url',new URL(p.paperPdf,p.url).href);
   }
   meta('og:title',p.name + ' · ' + p.title[0].replace(/:$/, ''));
-  meta('og:description',[...p.title.slice(1),p.venue,p.highlight].filter(Boolean).join(' · ') || p.description);
+  meta('og:description',[...p.title.slice(1),p.venue,p.location,p.highlight].filter(Boolean).join(' · ') || p.description);
   if (p.shareImage && p.url) meta('og:image',new URL(p.shareImage,p.url).href);
   if (p.favicon) parts.push(`<link rel="icon" href="${asset(p.favicon)}">`);
   if (p.shareImage) parts.push(`<link rel="apple-touch-icon" href="${asset(p.shareImage)}">`);
@@ -73,12 +73,18 @@ function resource(r, i, name) {
 }
 
 export function masthead(p, visible) {
-  const {name,logo,venue,highlight,authors,affiliations=[],resources=[]} = p;
+  const {name,logo,venue,location,flag,highlight,authors,affiliations=[],resources=[]} = p;
   const mark = logo ? `<img src="${asset(logo)}" width="96" height="96" alt="" fetchpriority="high">` : '';
   const zoom = logo && p.logoFull;
   const decorated = p.titleOrnament === 'sprigs';
   expect(!p.titleOrnament || decorated, 'Unknown titleOrnament, use "sprigs" or omit it');
-  const badges = [venue && escape(venue),highlight && `<strong>${escape(highlight)}</strong>`].filter(Boolean);
+  expect(!flag || location, 'Provide a location for the conference flag');
+  const flagImage = flag ? `<img src="${asset(flag)}" alt=""> ` : '';
+  const badges = [
+    venue && `<span>${escape(venue)}</span>`,
+    location && `<span class="venue-location">${flagImage}${text(location,'location')}</span>`,
+    highlight && `<strong>${escape(highlight)}</strong>`
+  ].filter(Boolean);
   const links = resources.filter(r => !['#video','#method','#results','#acknowledgement','#bibtex'].includes(r.href) || visible.has(r.href.slice(1)));
   return `<header class="masthead">
     <div class="paper-heading">
@@ -90,7 +96,7 @@ export function masthead(p, visible) {
       </div>
       <h1>${titleLines(p.title)}</h1>
     </div>
-    ${badges.length ? `<p class="venue">${badges.join(' <span aria-hidden="true">·</span> ')}</p>` : ''}
+    ${badges.length ? `<p class="venue">${badges.join(' ')}</p>` : ''}
     <p class="authors">
       ${authors.map(a=>authorLink(a,affiliations)).join('\n      ')}
     </p>
